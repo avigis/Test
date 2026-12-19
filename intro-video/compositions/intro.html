@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: center;
+      gap: 40px;
+      font-family: "Nunito", sans-serif;
+    }
+    #intro-logo {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      overflow: hidden;
+    }
+    #intro-logo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #intro-title {
+      font-size: 104px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #1f2a24;
+      white-space: nowrap;
+    }
+    #intro-title .w {
+      display: inline-block;
+      opacity: 0;
+    }
+    #intro-title .accent {
+      color: #2e8a55;
+    }
+  </style>
+  <div
+    id="root"
+    data-composition-id="intro"
+    data-width="1920"
+    data-height="1080"
+  >
+    <div id="intro-logo"><img src="assets/logo.png" alt="App leaf mark" /></div>
+    <h1 id="intro-title">
+      <span id="intro-w1" class="w">Your</span>
+      <span id="intro-w2" class="w">diet,</span>
+      <span id="intro-w3" class="w">your</span>
+      <span id="intro-w4" class="w accent">rules.</span>
+    </h1>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const words = ["#intro-w1", "#intro-w2", "#intro-w3", "#intro-w4"];
+    // Per word: blur 6px -> 0, opacity 0 -> 1, 0.13 s each, 0.067 s apart, no translate.
+    words.forEach((w, i) => {
+      tl.fromTo(
+        w,
+        { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out" },
+        0.25 + i * 0.067,
+      );
+    });
+    // Leave: word by word blur-out, a little faster than the entrance.
+    words.forEach((w, i) => {
+      tl.to(
+        w,
+        { opacity: 0, filter: "blur(8px)", duration: 0.13, ease: "power3.in" },
+        1.56 + i * 0.04,
+      );
+    });
+    // The mark is on screen from frame 0 (the thumbnail) and leaves with the title.
+    tl.to(
+      "#intro-logo",
+      { opacity: 0, filter: "blur(8px)", duration: 0.13, ease: "power3.in" },
+      1.56,
+    );
+    window.__timelines["intro"] = tl;
+  </script>
+</template>
