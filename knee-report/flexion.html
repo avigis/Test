@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>סימולטור כיפוף ברך ימין</title>
+<meta name="claude:search" content="סימולטור אינטראקטיבי של כיפוף ברך במבט צד: גוררים את כף הרגל או מזיזים מחוון בין 0 ל-145 מעלות ורואים איך הפיקה מחליקה על עצם הירך, איפה הלחץ על הסחוס ואיך גיד הארבע-ראשי נמתח. כולל מדי עומס, מבט מוגדל לתוך הסחוס, מבט מלמעלה על הפיקה בחריץ וגרף לחץ מול זווית. איור רפואי כהה בסגנון צילום רנטגן, בעברית.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1016);--ink:light-dark(#15181d,#e7eaef);--muted:light-dark(#5a616d,#9aa3b1);
+--card:light-dark(#f3f5f8,#141a22);--line:light-dark(#dde2e8,#263040);
+--film:#0b131c;--film2:#122030;--filmink:#e6edf5;
+--pain:#ff4d1f;--mid:#f2a03d;--calm:#4cb8da;--cart:#9bdcf2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Assistant,Arial,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.6vw,48px);font-weight:700}
+h2{font-size:clamp(24px,3vw,32px);font-weight:700;margin-bottom:14px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 10px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{background:var(--film);color:var(--filmink);padding-bottom:18px}
+.top p{color:#b8c4d3;max-width:70ch;font-size:17.5px;margin-top:12px}
+.top .tag{display:inline-block;background:var(--pain);color:#fff;font-weight:700;border-radius:999px;padding:3px 12px;font-size:14px;margin-bottom:12px}
+.top a{color:#9bdcf2}
+.sim{background:var(--film);color:var(--filmink);padding-top:8px}
+.grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{background:radial-gradient(120% 90% at 60% 40%,#152536,#0a121b 70%);border:1px solid #1f2f42;border-radius:18px;padding:10px 10px 16px}
+#knee{width:100%;height:auto;display:block;touch-action:none;cursor:grab;user-select:none}
+#knee.drag{cursor:grabbing}
+.readout{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:4px 8px 0}
+.deg{font:700 clamp(40px,6vw,58px)/1 Rubik,Arial,sans-serif;color:#fff;direction:ltr}
+.act{font-size:18px;color:#b8c4d3}
+.act b{color:#fff}
+.ctrl{padding:6px 8px 0}
+input[type=range]{width:100%;height:44px;background:transparent;accent-color:var(--pain);direction:rtl}
+.ticks{position:relative;height:18px;margin:-6px 10px 4px;font-size:13px;color:#8796a8}
+.ticks span{position:absolute;transform:translateX(50%);direction:ltr}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+button{font:600 15px Assistant,Arial,sans-serif;min-height:44px;border-radius:12px;border:1px solid #2b3d52;background:#162434;color:#e6edf5;padding:6px 12px;cursor:pointer}
+button:hover{border-color:#4cb8da}
+button:focus-visible,input:focus-visible{outline:3px solid #9bdcf2;outline-offset:2px}
+button[aria-pressed=true]{background:#e6edf5;color:#0b131c;border-color:#e6edf5}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.modes button{text-align:start;line-height:1.3;padding:8px 12px}
+.modes small{display:block;font-weight:400;opacity:.8;font-size:13.5px}
+.panel{display:grid;gap:14px}
+.box{background:#101b27;border:1px solid #1f2f42;border-radius:16px;padding:14px 16px}
+.box h3{color:#fff;font-size:17px}
+.meter{margin:10px 0 4px}
+.meter .row{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:#cdd7e3}
+.meter .row b{color:#fff;direction:ltr}
+.bar{height:12px;border-radius:99px;background:#1d2b3b;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--calm);transition:width .12s linear}
+.zone{font-size:16px;color:#dbe4ee;margin-top:8px}
+.zone b{color:#fff}
+.pill{display:inline-block;border-radius:99px;padding:1px 10px;font-weight:700;font-size:14px;color:#0b131c;background:var(--calm)}
+.inset svg{width:100%;height:auto;display:block}
+.note{font-size:13.5px;color:#8f9db0;margin-top:6px}
+.chartbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+#chart{width:100%;height:280px;display:block}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.card .rng{font:700 26px Rubik,Arial,sans-serif;direction:ltr;display:block;margin-bottom:4px}
+.lead{max-width:75ch;color:var(--muted);font-size:17px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:14px}
+.do{border-inline-start:5px solid var(--calm)}
+.dont{border-inline-start:5px solid var(--pain)}
+ul{margin:6px 0 0;padding-inline-start:20px}
+li{margin-bottom:6px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:6px}
+.legend span::before{content:"";display:inline-block;width:18px;height:4px;border-radius:2px;margin-inline-end:6px;vertical-align:middle;background:currentColor}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}#play{display:none}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <span class="tag">ברך ימין · הדמיית כיפוף</span>
+  <h1>מה קורה בברך הימנית כשהיא מתכופפת</h1>
+  <p>גררו את כף הרגל באיור או הזיזו את המחוון. תראו איך הפיקה מחליקה בחריץ שבעצם הירך, איפה היא לוחצת על הסחוס השחוק, ואיך הגיד שמעל הפיקה נמתח בדיוק באזור הדורבן (האנתזופיט) שנמצא בצילום.</p>
+ </div>
+</header>
+
+<main class="band sim">
+ <div class="wrap grid">
+  <div class="stage">
+   <svg id="knee" viewBox="0 0 660 690" role="img" aria-label="איור צד של הברך הימנית: עצם הירך, הפיקה, עצם השוקה, הגידים והסחוס, משתנה לפי זווית הכיפוף">
+    <defs>
+     <linearGradient id="gBone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6eedc"/><stop offset="1" stop-color="#cdbd98"/></linearGradient>
+     <linearGradient id="gBone2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9dfc6"/><stop offset="1" stop-color="#b9a884"/></linearGradient>
+     <linearGradient id="gMus" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a63a31"/><stop offset="1" stop-color="#d0574a"/></linearGradient>
+     <radialGradient id="gGlow"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".95"/><stop offset=".45" stop-color="#ff5a1f" stop-opacity=".45"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+     <radialGradient id="gGlowY"><stop offset="0" stop-color="#ffb341" stop-opacity=".95"/><stop offset=".5" stop-color="#ff7a1f" stop-opacity=".4"/><stop offset="1" stop-color="#ff7a1f" stop-opacity="0"/></radialGradient>
+     <pattern id="pTrab" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 7h14M7 0v14" stroke="#b5a37c" stroke-width=".7" opacity=".35"/></pattern>
+     <pattern id="pWorn" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#7a5326" stroke-width="1.2" opacity=".7"/></pattern>
+    </defs>
+    <g id="world" transform="translate(400 300)"></g>
+   </svg>
+   <div class="readout"><span class="deg" id="deg">0°</span><span class="act" id="act">עמידה, ברך ישרה</span></div>
+   <div class="ctrl">
+    <label for="ang" class="note" style="display:block;margin:0">זווית כיפוף (גררו את כף הרגל או את המחוון)</label>
+    <input type="range" id="ang" min="0" max="145" step="1" value="0">
+    <div class="ticks" id="ticks"></div>
+    <div class="chips" id="chips"></div>
+    <div class="modes" role="group" aria-label="סוג תנועה">
+     <button id="mLoad" aria-pressed="true">עם משקל הגוף<small>עמידה, מדרגות, סקוואט, קימה מכיסא</small></button>
+     <button id="mFree" aria-pressed="false">ישיבה ויישור הברך<small>מכשיר פשיטת ברך או משקולת בקרסול</small></button>
+    </div>
+    <div class="chips"><button id="play">הפעל תנועת סקוואט</button><button id="lbl" aria-pressed="true">תוויות</button></div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="box">
+    <h3>עומס על המבנים הרגישים</h3>
+    <div class="meter"><div class="row"><span>לחץ על הסחוס מאחורי הפיקה</span><b id="vP">–</b></div><div class="bar"><i id="bP"></i></div></div>
+    <div class="meter"><div class="row"><span>משיכה בגיד מעל הפיקה (אזור הדורבן)</span><b id="vT">–</b></div><div class="bar"><i id="bT"></i></div></div>
+    <div class="meter"><div class="row"><span>מגע עם אזור השחיקה בסחוס</span><b id="vW">–</b></div><div class="bar"><i id="bW"></i></div></div>
+    <div class="meter"><div class="row"><span>סך הכל, צפי לרגישות</span><b id="vA">–</b></div><div class="bar"><i id="bA"></i></div></div>
+    <p class="zone" id="zone"></p>
+   </div>
+   <div class="box inset">
+    <h3>מבט מבפנים: נקודת המגע בין הפיקה לעצם הירך</h3>
+    <svg id="micro" viewBox="0 0 340 230" role="img" aria-label="הגדלה של שכבות העצם והסחוס בנקודת המגע"></svg>
+    <p class="note">לסחוס עצמו אין עצבים. הכאב מגיע מהעצם שמתחתיו, מהקרום הסינוביאלי שמצפה את המפרק ומהגידים.</p>
+   </div>
+   <div class="box inset">
+    <h3>מבט מלמעלה: הפיקה בתוך החריץ</h3>
+    <svg id="sky" viewBox="0 0 340 210" role="img" aria-label="חתך רוחבי של הפיקה בתוך החריץ של עצם הירך"></svg>
+    <p class="note">כמו צילום Skyline: עד כ-20° הפיקה עוד מעל החריץ, ומשם היא שוקעת בו והמגע מתחזק. מיקום השחיקה באיור הוא המחשה, כי הצילום לא מפרט אותו.</p>
+   </div>
+  </div>
+ </div>
+</main>
+
+<section class="band">
+ <div class="wrap">
+  <h2>למה סקוואט עמוק כואב, ופשיטת ברך בישיבה כואבת דווקא בסוף התנועה</h2>
+  <p class="lead">הלחץ על המפרק שמאחורי הפיקה תלוי בזווית ובסוג התנועה. כשמשקל הגוף על הרגל, הלחץ עולה ככל שמתכופפים. בישיבה עם משקולת בקרסול זה הפוך: הלחץ הכי גבוה כשהברך כמעט ישרה. הקווים נחצים סביב 50°, ומכאן כלל האצבע לתרגול: סקוואטים רק עד כ-45°, ופשיטת ברך בישיבה רק בטווח שבין 90° ל-45°.</p>
+  <div class="chartbox">
+   <svg id="chart" role="img" aria-label="גרף לחץ יחסי על הסחוס לפי זווית כיפוף בשני סוגי תנועה"></svg>
+   <div class="legend"><span style="color:var(--pain)">עם משקל הגוף</span><span style="color:var(--calm)">ישיבה עם משקולת בקרסול</span><span style="color:#c9a25e">הטווח שבו המגע עובר על אזור השחיקה (המחשה)</span></div>
+   <p class="note">ערכים משוערים ומעוגלים ממחקרי ביומכניקה: <span dir="ltr">Reilly &amp; Martens 1972 · Huberti &amp; Hayes 1984 · Steinkamp et al. 1993</span>. הם מתארים ברך ממוצעת, לא מדידה של הברך שלך.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>ארבעה שלבים בכיפוף</h2>
+  <div class="cols">
+   <div class="card"><span class="rng">0°–20°</span><h3>ברך ישרה: שקט יחסי</h3><p>הפיקה יושבת מעל החריץ ונוגעת בסחוס רק קלות. עמידה והליכה במישור מעמיסות כחצי ממשקל הגוף על המפרק.</p></div>
+   <div class="card"><span class="rng">20°–60°</span><h3>הפיקה נכנסת לחריץ</h3><p>המגע מתחיל בחלק התחתון של הפיקה ומטפס כלפי מעלה. בעלייה במדרגות (כ-60°) הלחץ מגיע לבערך פי 3 ממשקל הגוף, והמגע עובר על אזור השחיקה.</p></div>
+   <div class="card"><span class="rng">60°–95°</span><h3>אזור העומס של היומיום</h3><p>ירידה במדרגות וקימה מכיסא נמוך. הלחץ פי 4 עד 5 ממשקל הגוף והמגע עובר על מרכז הפיקה. כאן מרגישים בדרך כלל כאב של המפרק הפטלופמורלי.</p></div>
+   <div class="card"><span class="rng">95°–145°</span><h3>כיפוף עמוק</h3><p>סקוואט עמוק וכריעה: לחץ של עד פי 7 עד 8 ממשקל הגוף. גיד הארבע-ראשי נלחץ על עצם הירך, והמשיכה בנקודה שבה הוא מתחבר לפיקה, מקום הדורבן, היא הגבוהה ביותר.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h2>מה זה אומר ביומיום</h2>
+  <div class="two">
+   <div class="card do"><h3>מה עוזר</h3><ul>
+    <li>חיזוק הארבע-ראשי בטווח <span dir="ltr">0°–45°</span> עם משקל (חצי סקוואט, עלייה על מדרגה נמוכה, לחיצת רגליים עד 45°).</li>
+    <li>חיזוק שרירי הירך והעכוז, כדי שהברך לא "תקרוס" פנימה ותעמיס על הפיקה.</li>
+    <li>אופניים עם מושב גבוה, שחייה והליכה במישור.</li>
+    <li>בירידה במדרגות: יד על המעקה, צעד אחר צעד, ולהתחיל ברגל השמאלית.</li>
+    <li>בישיבה ארוכה: ליישר את הרגל מדי פעם. כיפוף ממושך מגביר את הנוקשות והכאב.</li>
+   </ul></div>
+   <div class="card dont"><h3>מה כדאי לצמצם בתקופה כואבת</h3><ul>
+    <li>סקוואט עמוק, כריעה ועבודה על הברכיים.</li>
+    <li>מכשיר פשיטת ברך עם משקל בטווח <span dir="ltr">0°–45°</span>, כלומר סוף התנועה.</li>
+    <li>ישיבה נמוכה מאוד (ספה רכה, שרפרף).</li>
+    <li>ריצה בירידות וקפיצות, עד שהכאב נרגע.</li>
+   </ul></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p>זו הדמיה חינוכית שמבוססת על נוסח תשובת הצילום (שינויים ניווניים פטלופמורליים ואנתזופיט בקוטב העליון של הפיקה מימין). היא לא מבוססת על התמונות עצמן, ומיקום השחיקה ועוצמות הלחץ הם המחשה. אבחון ותוכנית טיפול עושים עם הרופא המטפל או פיזיותרפיסט.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const interp=(t,x)=>{if(x<=t[0][0])return t[0][1];for(let i=1;i<t.length;i++){if(x<=t[i][0]){const[a,b]=t[i-1],[c,d]=t[i];return lerp(b,d,(x-a)/(c-a))}}return t[t.length-1][1]};
+const f1=v=>v.toFixed(1);
+const P=(x,y)=>f1(x)+' '+f1(y);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- model ---------- */
+const R0=62, CART=5, D=90;
+const Rf=phi=>phi<=160?R0:Math.max(52,R0-(phi-160)/65*10);
+const PHI=[[0,-6],[20,16],[60,58],[95,93],[120,110],[145,125]];
+const ACON=[[0,30],[20,22],[45,6],[60,-6],[90,-32],[145,-34]];
+const FORCE=[[0,.2],[10,.4],[20,.8],[30,1.3],[45,2.1],[60,3],[75,3.9],[90,4.7],[105,5.6],[120,6.5],[135,7.3],[145,7.8]];
+const AREA=[[0,.6],[10,1.2],[20,2],[30,2.6],[45,3.1],[60,3.5],[75,3.8],[90,4.1],[105,3.9],[120,3.6],[135,3.3],[145,3.1]];
+const FREE=[[0,.95],[10,.98],[20,1],[30,.95],[45,.8],[60,.62],[75,.45],[90,.32],[105,.24],[120,.18],[145,.12]];
+const QUAD=[[0,.25],[15,.6],[30,1.1],[45,1.7],[60,2.3],[75,2.9],[90,3.5],[105,4],[120,4.5],[135,4.9],[145,5.1]];
+const SMAX=7.8/3.1;
+const WORN_P=[-28,8], WORN_F=[20,75];
+const bump=(x,[a,b],s=6)=>x<a?clamp(1-(a-x)/s):x>b?clamp(1-(x-b)/s):1;
+const stressAt=(th,mode)=>mode==='load'?interp(FORCE,th)/interp(AREA,th):interp(FREE,th);
+
+function model(th,mode){
+ const phi=interp(PHI,th), ac=interp(ACON,th);
+ const phic=phi+deg(ac/D);
+ const sN=clamp(stressAt(th,mode)/SMAX);
+ const mP=bump(ac,WORN_P), mF=bump(phic,WORN_F);
+ const ov=th<6?0:Math.max(mP,mF)*.7+Math.min(mP,mF)*.3;
+ const ten=mode==='load'?interp(QUAD,th)/5.1:Math.max(.03,.55*Math.cos(rad(th)));
+ return {th,phi,ac,phic,sN,mP,mF,ov,ten};
+}
+
+/* ---------- geometry helpers ---------- */
+const rot=([x,y],t)=>[x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)];
+const polar=(r,phi)=>[r*Math.cos(rad(phi)),r*Math.sin(rad(phi))];
+function arcPts(rf,a0,a1,step=3){const o=[];const n=Math.max(2,Math.ceil(Math.abs(a1-a0)/step));for(let i=0;i<=n;i++){const a=lerp(a0,a1,i/n);o.push(polar(rf(a),a))}return o}
+const poly=pts=>'M'+pts.map(p=>P(p[0],p[1])).join('L');
+function band(rIn,rOut,a0,a1){const A=arcPts(rIn,a0,a1),B=arcPts(rOut,a1,a0);return poly(A.concat(B))+'Z'}
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+
+/* ---------- static drawing ---------- */
+const W=$('#world');
+// femur outline
+function femurD(){
+ const arc=arcPts(Rf,225,-55,3);
+ let d='M-26 -330L-26 -112C-28 -70 -40 -58 '+P(arc[0][0],arc[0][1]);
+ d+='L'+arc.map(p=>P(p[0],p[1])).join('L');
+ d+='C38 -70 44 -90 44 -112L44 -330Z';
+ return d;
+}
+const skin=el('g',{opacity:.11},W);
+el('path',{d:'M-118 -340L-112 -90C-118 -20 -100 60 -40 110L60 120C110 100 140 40 138 -10C136 -60 120 -110 108 -170L98 -340Z',fill:'#f4c9a9'},skin);
+const calfSkin=el('path',{d:'M-90 40C-120 110 -118 190 -70 262C-52 290 -46 312 -52 332C-40 350 40 352 150 350C160 344 158 330 140 324C100 316 70 304 54 286C50 230 60 150 74 70C60 20 -40 10 -90 40Z',fill:'#f4c9a9'},skin);
+
+const ham=el('path',{d:'M-28 -330C-92 -300 -104 -170 -74 -70C-66 -48 -56 -50 -46 -70C-38 -160 -32 -250 -28 -330Z',fill:'#8f3a33',opacity:.45},W);
+const tibG=el('g',{},W);
+el('path',{d:'M-62 84C-112 120 -108 205 -66 262L-48 262C-60 205 -64 140 -40 96Z',fill:'#8f3a33',opacity:.45},tibG);
+// fibula
+el('path',{d:'M-60 118C-62 104 -54 92 -46 92C-34 92 -30 104 -34 118L-37 300L-49 300Z',fill:'url(#gBone2)',stroke:'#8a7a58','stroke-width':1.4},tibG);
+// tibia
+const tibD='M56 74L-64 74C-71 78 -73 92 -67 102C-58 122 -40 150 -34 190L-30 278C-32 292 -36 300 -34 306L34 306C36 298 34 288 32 280L36 196C44 172 62 160 69 146C76 132 70 112 64 96C60 86 60 78 56 74Z';
+el('path',{d:tibD,fill:'url(#gBone)',stroke:'#9c8a64','stroke-width':1.6},tibG);
+el('path',{d:tibD,fill:'url(#pTrab)'},tibG);
+el('path',{d:'M-58 69L52 69Q57 69 56 74L-62 74Q-63 69 -58 69Z',fill:'var(--cart)',stroke:'#5fb8d8','stroke-width':1},tibG);
+// menisci (wedges under the femur, ride with the tibia)
+function men(x0,x1,outer){const pts=[[x0,69]];const n=8;for(let i=0;i<=n;i++){const x=lerp(x0,x1,i/n);pts.push([x,Math.sqrt(68.5*68.5-x*x)])}pts.push([outer,(pts[pts.length-1][1]+69)/2]);pts.push([x1+(x1>0?2:-2),69]);return poly(pts)+'Z'}
+el('path',{d:men(-26,-52,-56),fill:'#dfe9f0',stroke:'#9fb3c2','stroke-width':1},tibG);
+el('path',{d:men(24,48,51),fill:'#dfe9f0',stroke:'#9fb3c2','stroke-width':1},tibG);
+
+// femur
+el('path',{d:femurD(),fill:'url(#gBone)',stroke:'#9c8a64','stroke-width':1.6},W);
+el('path',{d:femurD(),fill:'url(#pTrab)'},W);
+el('path',{d:'M34 22C10 8 -20 -10 -46 -24',stroke:'#a8956b','stroke-width':1.4,fill:'none',opacity:.6},W);
+el('path',{d:band(Rf,p=>Rf(p)+CART,-52,215),fill:'var(--cart)',stroke:'#5fb8d8','stroke-width':1},W);
+// worn trochlear cartilage (illustrative)
+(function(){const A=arcPts(()=>R0,WORN_F[0],WORN_F[1],2);const B=[];const n=24;for(let i=0;i<=n;i++){const a=lerp(WORN_F[1],WORN_F[0],i/n);B.push(polar(R0+CART-1.8-(i%2?1.6:0),a))}el('path',{d:poly(A.concat(B))+'Z',fill:'#c9a25e'},W);el('path',{d:poly(A.concat(B))+'Z',fill:'url(#pWorn)'},W)})();
+const contact=el('path',{fill:'#ff5a1f',opacity:0},W);
+// quadriceps
+el('path',{d:'M46 -330C124 -316 134 -226 114 -172C102 -150 88 -142 78 -134L60 -142C56 -184 52 -256 46 -330Z',fill:'url(#gMus)',opacity:.92},W);
+[['M60 -320C96 -290 104 -230 92 -170'],['M70 -322C110 -280 118 -220 104 -168'],['M54 -300C74 -260 78 -210 72 -150']].forEach(([d])=>el('path',{d,stroke:'#e47b6c','stroke-width':1.1,fill:'none',opacity:.55},W));
+const quadT=el('path',{fill:'none',stroke:'#efe2c2','stroke-width':17,'stroke-linecap':'round','stroke-linejoin':'round'},W);
+const quadHot=el('path',{fill:'none',stroke:'#ff5a1f','stroke-width':17,'stroke-linecap':'round','stroke-linejoin':'round',opacity:0},W);
+const tfHot=el('path',{fill:'none',stroke:'#ffb341','stroke-width':6,'stroke-linecap':'round',opacity:0},W);
+const patT=el('line',{stroke:'#efe2c2','stroke-width':14,'stroke-linecap':'round'},W);
+// patella (local a along u = toward inferior pole, b along v = anterior)
+const patG=el('g',{},W);
+const patD='M-42 -15C-47 -10 -49 -4 -48 2C-48 8 -47 12 -45 14C-34 21 -14 24 4 23C22 21 38 14 48 4C46 -2 42 -6 36 -8C26 -14 10 -16 -6 -16C-20 -16 -32 -16 -42 -15Z';
+el('path',{d:patD,fill:'url(#gBone)',stroke:'#9c8a64','stroke-width':1.6},patG);
+el('path',{d:patD,fill:'url(#pTrab)'},patG);
+el('path',{d:'M-40 -15C-26 -16 -6 -16 10 -15C20 -14 26 -12 30 -9L30 -14C26 -18 14 -21 -4 -21C-22 -21 -34 -20 -41 -19Z',fill:'var(--cart)',stroke:'#5fb8d8','stroke-width':1},patG);
+el('path',{d:'M-28 -15.6L8 -15.4L8 -18L4 -17.2L0 -18.6L-4 -17L-9 -18.5L-14 -17.1L-19 -18.6L-24 -17.3L-28 -18.8Z',fill:'#c9a25e'},patG);
+// enthesophyte (spur at the superior pole, pointing up the quadriceps tendon)
+el('path',{d:'M-45 6C-50 6 -56 8 -63 13C-58 15 -52 16 -46 14Z',fill:'#f1e6cc',stroke:'#7f6d48','stroke-width':1.4},patG);
+const inBone=(g,x,y,t)=>{const e=el('text',{x,y,transform:`rotate(-90 ${x} ${y})`,'text-anchor':'middle','font-family':'Assistant,Arial,sans-serif','font-size':16,'font-weight':700,fill:'#5d4c2a'},g);e.textContent=t};
+inBone(W,14,-210,'עצם הירך');inBone(tibG,2,226,'עצם השוקה');
+const glowP=el('circle',{r:40,fill:'url(#gGlow)',opacity:0},W);
+const glowE=el('circle',{r:30,fill:'url(#gGlowY)',opacity:0},W);
+// handle at the ankle (in tibia frame)
+const handle=el('g',{},tibG);
+el('circle',{cx:0,cy:300,r:24,fill:'#ff5a1f',opacity:.18},handle);
+el('circle',{cx:0,cy:300,r:12,fill:'#ff5a1f',stroke:'#fff','stroke-width':2.5},handle);
+el('path',{d:'M-34 286l-8 14l8 14M34 286l8 14l-8 14',stroke:'#ffd2c2','stroke-width':2.5,fill:'none','stroke-linecap':'round','stroke-linejoin':'round'},handle);
+// labels
+const LG=el('g',{'font-family':'Assistant,Arial,sans-serif','font-size':16,'font-weight':600,fill:'#e6edf5',stroke:'#0b131c','stroke-width':4,'paint-order':'stroke','stroke-linejoin':'round'},W);
+function lab(txt,cls){const g=el('g',{},LG);const ln=el('line',{stroke:'#e6edf5','stroke-width':1.2,opacity:.55},g);const t=el('text',{'text-anchor':'middle',class:cls||''},g);t.textContent=txt;return {g,ln,t}}
+const L={quad:lab('שריר הארבע-ראשי'),qt:lab('גיד הארבע-ראשי'),pat:lab('פיקה'),ent:lab('דורבן (אנתזופיט)'),pt:lab('גיד הפיקה'),men:lab('מניסקוס'),wear:lab('סחוס שחוק')};
+L.ent.t.setAttribute('fill','#ffc59e');L.ent.t.setAttribute('font-weight','700');L.wear.t.setAttribute('fill','#e8c88c');
+const rtlA=a=>a==='start'?'end':a==='end'?'start':'middle';
+function place(l,tx,ty,ax,ay,anchor){l.t.setAttribute('x',f1(tx));l.t.setAttribute('y',f1(ty));if(anchor)l.t.setAttribute('text-anchor',rtlA(anchor));if(ax===undefined){l.ln.setAttribute('opacity',0);return}l.ln.setAttribute('opacity',.55);l.ln.setAttribute('x1',f1(ax));l.ln.setAttribute('y1',f1(ay));const bb={x:tx,y:ty-6};l.ln.setAttribute('x2',f1(bb.x+(anchor==='start'?-4:anchor==='end'?4:0)));l.ln.setAttribute('y2',f1(bb.y+(ay>ty?10:-8)))}
+
+/* ---------- micro (inside view) ---------- */
+const M=$('#micro');
+M.innerHTML=`<defs>
+<pattern id="mTrab" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="5.5" fill="none" stroke="#a8956b" stroke-width="1.2" opacity=".55"/></pattern>
+<radialGradient id="mEd"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".9"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+<clipPath id="mClip"><rect x="0" y="0" width="340" height="230" rx="14"/></clipPath></defs>
+<g clip-path="url(#mClip)"><rect width="340" height="230" fill="#0d1823"/>
+<g id="mPat"></g><g id="mFem"></g><g id="mFx"></g></g>
+<rect x="150" y="4" width="40" height="222" rx="8" fill="none" stroke="#fff" stroke-dasharray="4 4" opacity=".35"/>
+<g font-family="Assistant,Arial,sans-serif" font-size="13" fill="#e6edf5">
+<text x="332" y="20" text-anchor="start" fill="#3a2f1a" font-weight="700">הפיקה (עצם)</text>
+<text x="332" y="222" text-anchor="start" fill="#3a2f1a" font-weight="700">עצם הירך</text>
+<text x="170" y="122" text-anchor="middle" font-size="12" fill="#9fb0c2" id="mGapT">נוזל מפרקי</text>
+</g>`;
+const mPat=$('#mPat'),mFem=$('#mFem'),mFx=$('#mFx');
+// patella strip: x = 170 + (a - ac)*3 ; femur strip: x = 170 + (phi - phic)*2.4
+function microStrip(g,top,worn,map,lo,hi,flip){
+ // bone block, subchondral plate, cartilage with a worn thinner part
+ g.innerHTML='';
+ const yB=top?0:150, hB=80;
+ el('rect',{x:-50,y:yB,width:440,height:hB,fill:'#e2d5b6'},g);
+ el('rect',{x:-50,y:yB,width:440,height:hB,fill:'url(#mTrab)'},g);
+ const plateY=top?74:150;
+ el('rect',{x:-50,y:plateY,width:440,height:6,fill:'#cbb88f'},g);
+ const wx0=map(worn[0]),wx1=map(worn[1]);
+ // sclerosis (denser plate) under wear
+ el('rect',{x:Math.min(wx0,wx1),y:top?plateY-8:plateY,width:Math.abs(wx1-wx0),height:14,fill:'#b49d6c',opacity:.9},g);
+ return {plateY,wx0,wx1};
+}
+let mState={};
+function drawMicro(m){
+ const mapP=a=>170+(a-m.ac)*3.2, mapF=p=>170+(p-m.phic)*2.6;
+ const p=microStrip(mPat,true,WORN_P,mapP);
+ const f=microStrip(mFem,false,WORN_F,mapF);
+ const squeeze=m.th<6?0:clamp(m.sN*1.2);
+ const gap=lerp(18,3,squeeze);
+ const cT=26, mid=115;
+ const pBot=mid-gap/2, fTop=mid+gap/2;
+ // shift whole bone blocks so cartilage meets around the middle
+ const pShift=pBot-cT-80, fShift=fTop+cT-150;
+ mPat.setAttribute('transform',`translate(0 ${f1(pShift)})`);
+ mFem.setAttribute('transform',`translate(0 ${f1(fShift)})`);
+ // cartilage layers (drawn in fx group, absolute coords)
+ mFx.innerHTML='';
+ const cart=(y0,dir,wx0,wx1,worn)=>{ // dir +1 grows downward from y0 (patella), -1 upward (femur)
+  const a=Math.min(wx0,wx1),b=Math.max(wx0,wx1);
+  // healthy
+  const yEdge=y0+dir*cT;
+  el('path',{d:`M-10 ${y0}L350 ${y0}L350 ${yEdge}L-10 ${yEdge}Z`,fill:'#9bdcf2'},mFx);
+  // worn: thinner, fibrillated
+  let d=`M${f1(a)} ${y0}L${f1(b)} ${y0}`;
+  const n=Math.max(4,Math.round((b-a)/7));
+  for(let i=0;i<=n;i++){const x=lerp(b,a,i/n);const t=cT*(worn?.42:1)+(i%2?4:-2);d+=`L${f1(x)} ${f1(y0+dir*t)}`}
+  d+='Z';
+  el('rect',{x:f1(a),y:f1(dir>0?y0:yEdge),width:f1(b-a),height:cT,fill:'#0d1823'},mFx);
+  el('path',{d,fill:'#d4ae68'},mFx);
+  for(let x=a+8;x<b-4;x+=13){el('path',{d:`M${f1(x)} ${f1(y0+dir*cT*.38)}l3 ${f1(-dir*5)}l-3 ${f1(-dir*5)}`,stroke:'#7a5326','stroke-width':1.4,fill:'none'},mFx)}
+ };
+ cart(pBot-cT,1,mapP(WORN_P[0]),mapP(WORN_P[1]),true);
+ cart(fTop+cT,-1,mapF(WORN_F[0]),mapF(WORN_F[1]),true);
+ // edema glow in subchondral bone where wear is loaded
+ const hot=clamp(m.sN*(0.35+0.65*m.ov)*1.6);
+ el('ellipse',{cx:170,cy:f1(fTop+cT+26),rx:70,ry:26,fill:'url(#mEd)',opacity:f1(hot*.9)},mFx);
+ el('ellipse',{cx:170,cy:f1(pBot-cT-24),rx:60,ry:22,fill:'url(#mEd)',opacity:f1(hot*.7*m.mP+hot*.25)},mFx);
+ // nerves in subchondral bone
+ const nerve=(y,flip)=>{let d=`M60 ${y}`;for(let i=0;i<8;i++){d+=`q14 ${flip*8} 28 0`}el('path',{d,stroke:'#ffd34d','stroke-width':1.8,fill:'none',opacity:f1(.35+.65*hot)},mFx)};
+ nerve(fTop+cT+16,1);nerve(pBot-cT-14,-1);
+ // pressure arrows
+ const L=8+34*squeeze;
+ [[pBot-cT-46,1],[fTop+cT+46,-1]].forEach(([y,d])=>{if(m.th<6)return;el('path',{d:`M170 ${f1(y-d*L)}L170 ${f1(y)}M163 ${f1(y-d*8)}L170 ${f1(y)}L177 ${f1(y-d*8)}`,stroke:'#fff','stroke-width':3,fill:'none','stroke-linecap':'round','stroke-linejoin':'round',opacity:.9},mFx)});
+ // labels
+ const T=(x,y,t,c='#e6edf5',anc='start',halo='#0d1823')=>{const e=el('text',{x,y,'font-family':'Assistant,Arial,sans-serif','font-size':13,'font-weight':700,fill:c,stroke:halo,'stroke-width':3.5,'paint-order':'stroke','stroke-linejoin':'round','text-anchor':rtlA(anc)},mFx);e.textContent=t};
+ T(8,f1(pBot-cT/2+4),'סחוס הפיקה','#0b2a38','start','#c8eefa');
+ T(8,f1(fTop+cT/2+4),'סחוס עצם הירך','#0b2a38','start','#c8eefa');
+ T(8,f1(fTop+cT+32),'עצבים בעצם','#ffe27a','start','#3a2a10');
+ if(m.ov>.4&&m.th>=6)T(330,f1(mid+4),'המגע על אזור השחוק','#ffc59e','end');
+ $('#mGapT').setAttribute('y',f1(mid+4));
+ $('#mGapT').setAttribute('opacity',gap>9?1:0);
+}
+
+/* ---------- skyline (axial) view ---------- */
+const S=$('#sky');
+S.innerHTML=`<defs><linearGradient id="sB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ecd9"/><stop offset="1" stop-color="#cdbd98"/></linearGradient></defs>
+<rect width="340" height="210" rx="14" fill="#0d1823"/>
+<path d="M16 210L16 132C40 118 62 98 84 92C112 98 140 128 170 150C196 132 230 108 262 104C288 108 310 122 326 136L326 210Z" fill="url(#sB)" stroke="#9c8a64" stroke-width="1.5"/>
+<path d="M18 130C40 116 62 96 84 90C112 96 140 126 170 148C196 130 230 106 262 102C288 106 310 120 324 134L324 126C310 112 288 98 262 94C230 98 196 120 170 138C140 116 112 86 84 80C60 86 40 106 18 122Z" fill="#9bdcf2" stroke="#5fb8d8"/>
+<path d="M60 100C72 90 80 86 92 84C104 88 116 98 124 106C116 106 108 102 100 98C88 94 74 98 60 104Z" fill="#c9a25e"/>
+<path d="M84 80l-6 -7l12 1Z" fill="#f1e6cc" stroke="#7f6d48"/>
+<g id="sPat"></g>
+<g font-family="Assistant,Arial,sans-serif" font-size="13" fill="#9fb0c2"><text x="22" y="176" text-anchor="end" fill="#5a4a2a" font-weight="700">חיצוני (לטרלי)</text><text x="318" y="176" text-anchor="start" fill="#5a4a2a" font-weight="700">פנימי (מדיאלי)</text><text x="170" y="198" text-anchor="middle" fill="#e6edf5">עצם הירך, החריץ</text></g>`;
+const sPat=$('#sPat');
+function drawSky(m){
+ const eng=clamp((m.th-4)/28);
+ const dy=lerp(-30,0,eng), tilt=lerp(-7,0,eng);
+ const s=m.th<6?0:m.sN;
+ const lat=clamp(s*(0.55+0.6*m.ov)*1.5), med=clamp(s*.9);
+ sPat.setAttribute('transform',`translate(0 ${f1(dy)}) rotate(${f1(tilt)} 170 100)`);
+ sPat.innerHTML=`<path d="M70 72C64 44 100 14 168 12C236 14 270 42 262 70C240 82 210 94 176 116L168 122C134 102 104 84 70 72Z" fill="url(#sB)" stroke="#9c8a64" stroke-width="1.5"/>
+ <path d="M72 76C104 88 134 106 168 128L176 122C210 100 240 88 260 76L262 70C240 82 210 94 176 116L168 122C134 102 104 84 70 72Z" fill="#9bdcf2" stroke="#5fb8d8"/>
+ <path d="M78 79C100 87 120 98 140 110L138 104C120 94 100 84 80 77Z" fill="#c9a25e"/>
+ <path d="M70 72l-9 2l6 -9Z" fill="#f1e6cc" stroke="#7f6d48"/>
+ <path d="M76 82C106 92 136 110 168 132" stroke="#ff5a1f" stroke-width="9" stroke-linecap="round" fill="none" opacity="${f1(lat)}"/>
+ <path d="M176 126C206 106 234 94 258 82" stroke="#ff5a1f" stroke-width="7" stroke-linecap="round" fill="none" opacity="${f1(med*.7)}"/>
+ <text x="168" y="54" text-anchor="middle" font-family="Assistant,Arial,sans-serif" font-size="14" fill="#5a4a2a">פיקה</text>`;
+}
+
+/* ---------- chart ---------- */
+const C=$('#chart');
+function drawChart(){
+ const w=C.clientWidth||600,h=C.clientHeight||280;
+ C.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const ink=getComputedStyle(document.body).color;
+ const padL=16,padR=46,padT=18,padB=40;
+ const X=t=>w-padR-(t/145)*(w-padR-padL); // RTL: 0° on the right
+ const Y=v=>padT+(1-v)*(h-padT-padB);
+ let s=`<g font-family="Assistant,Arial,sans-serif" font-size="13" fill="${ink}">`;
+ // worn range band (where contact passes over wear in this model)
+ let w0=null,w1=null;for(let t=0;t<=145;t++){const m=model(t,'load');if(m.ov>.45){if(w0===null)w0=t;w1=t}}
+ if(w0!==null)s+=`<rect x="${f1(X(w1))}" y="${padT}" width="${f1(X(w0)-X(w1))}" height="${h-padT-padB}" fill="#c9a25e" opacity=".16"/>`;
+ for(let t=0;t<=140;t+=20){s+=`<line x1="${f1(X(t))}" x2="${f1(X(t))}" y1="${padT}" y2="${h-padB}" stroke="${ink}" opacity=".1"/><text x="${f1(X(t))}" y="${h-padB+18}" text-anchor="middle" opacity=".75">${t}°</text>`}
+ s+=`<text x="${f1((w)/2)}" y="${h-4}" text-anchor="middle" opacity=".75">זווית כיפוף</text>`;
+ s+=`<text x="${w-padR+6}" y="${f1(Y(1)+4)}" text-anchor="start" opacity=".75">גבוה</text><text x="${w-padR+6}" y="${f1(Y(0)+4)}" text-anchor="start" opacity=".75">נמוך</text>`;
+ const line=(mode,col)=>{let d='';for(let t=0;t<=145;t+=2.5){const v=clamp(stressAt(t,mode)/SMAX);d+=(d?'L':'M')+f1(X(t))+' '+f1(Y(v))}return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${mode===state.mode?4:2.2}" opacity="${mode===state.mode?1:.55}" stroke-linejoin="round"/>`};
+ s+=line('free','#4cb8da')+line('load','#ff4d1f');
+ const v=clamp(stressAt(state.th,state.mode)/SMAX);
+ s+=`<line x1="${f1(X(state.th))}" x2="${f1(X(state.th))}" y1="${padT}" y2="${h-padB}" stroke="${ink}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6"/>`;
+ s+=`<circle cx="${f1(X(state.th))}" cy="${f1(Y(v))}" r="7" fill="${state.mode==='load'?'#ff4d1f':'#4cb8da'}" stroke="${ink==='rgb(231, 234, 239)'?'#0c1016':'#fff'}" stroke-width="2.5"/>`;
+ // crossover note
+ s+=`<text x="${f1(X(52))}" y="${f1(Y(.36)-14)}" text-anchor="middle" font-weight="700">נקודת החצייה ≈ 50°</text>`;
+ s+='</g>';
+ C.innerHTML=s;
+}
+const roC=new ResizeObserver(drawChart);roC.observe(C);
+
+/* ---------- activities ---------- */
+const ACTS=[[0,'עמידה, ברך ישרה'],[20,'הליכה במישור'],[60,'עלייה במדרגות'],[90,'ירידה במדרגות'],[100,'קימה מכיסא'],[120,'סקוואט, קשירת שרוכים'],[140,'כריעה עמוקה']];
+$('#chips').innerHTML=ACTS.map(([a,t],i)=>`<button data-a="${a}" id="act${i}">${t} · ${a}°</button>`).join('');
+$('#ticks').innerHTML=[0,20,45,60,90,120,145].map(a=>`<span style="right:${(a/145*100).toFixed(2)}%">${a}°</span>`).join('');
+
+/* ---------- state + render ---------- */
+const state={th:0,mode:'load',labels:true};
+let anim=null;
+function render(){
+ const m=model(state.th,state.mode);
+ const th=state.th, t=rad(th);
+ // tibia (rotation about femoral condyle centre + slight seating on the smaller posterior condyle)
+ const sh=R0-Rf(90+th);
+ const tx=sh*Math.sin(t), ty=-sh*Math.cos(t);
+ tibG.setAttribute('transform',`translate(${f1(tx)} ${f1(ty)}) rotate(${f1(th)})`);
+ calfSkin.setAttribute('transform',`translate(${f1(tx)} ${f1(ty)}) rotate(${f1(th)})`);
+ const toW=p=>{const r=rot(p,t);return [r[0]+tx,r[1]+ty]};
+ // patella
+ const ph=rad(m.phi), u=[-Math.sin(ph),Math.cos(ph)], v=[Math.cos(ph),Math.sin(ph)];
+ const Pc=[D*v[0],D*v[1]];
+ patG.setAttribute('transform',`matrix(${u[0].toFixed(4)} ${u[1].toFixed(4)} ${v[0].toFixed(4)} ${v[1].toFixed(4)} ${f1(Pc[0])} ${f1(Pc[1])})`);
+ const pw=(a,b)=>[Pc[0]+a*u[0]+b*v[0],Pc[1]+a*u[1]+b*v[1]];
+ // patellar tendon
+ const IP=pw(44,2), T=toW([66,140]);
+ patT.setAttribute('x1',f1(IP[0]));patT.setAttribute('y1',f1(IP[1]));patT.setAttribute('x2',f1(T[0]));patT.setAttribute('y2',f1(T[1]));
+ // quadriceps tendon with wrap around the trochlea
+ const SP=pw(-46,4), Q=[72,-138], Rw=74;
+ const angQ=deg(Math.atan2(Q[1],Q[0])), offQ=deg(Math.acos(Rw/Math.hypot(Q[0],Q[1]))), phQ=angQ+offQ;
+ const angS=deg(Math.atan2(SP[1],SP[0])), dS=Math.hypot(SP[0],SP[1]);
+ let qd, wrap=0;
+ const phS=dS>Rw?angS-deg(Math.acos(Rw/dS)):angS;
+ if(phS>phQ){wrap=phS-phQ;const arc=arcPts(()=>Rw,phS,phQ,2);qd='M'+P(SP[0],SP[1])+'L'+arc.map(p=>P(p[0],p[1])).join('L')+'L'+P(Q[0],Q[1]);
+  tfHot.setAttribute('d',poly(arcPts(()=>R0+CART+1,phS,phQ,2)));}
+ else{qd='M'+P(SP[0],SP[1])+'L'+P(Q[0],Q[1]);tfHot.setAttribute('d','M0 0');}
+ quadT.setAttribute('d',qd);quadHot.setAttribute('d',qd);
+ const wrapN=clamp(wrap/50);
+ const ent=clamp(m.ten*.85+wrapN*.25*(state.mode==='load'?1:.3));
+ quadHot.setAttribute('opacity',f1(ent*.75));
+ tfHot.setAttribute('opacity',f1(wrapN*m.ten));
+ // contact zone on the femoral cartilage
+ const spread=lerp(4,13,clamp(interp(AREA,th)/4.1));
+ const cs=th<6?0:m.sN;
+ contact.setAttribute('d',band(()=>R0+CART-2.5,()=>R0+CART+1.5,m.phic-spread,m.phic+spread));
+ contact.setAttribute('opacity',f1(clamp(.25+cs*1.2)*(th<6?0:1)));
+ const cp=polar(R0+CART,m.phic);
+ glowP.setAttribute('cx',f1(cp[0]));glowP.setAttribute('cy',f1(cp[1]));
+ const cart=m.sN*(0.45+0.55*m.ov);
+ glowP.setAttribute('opacity',f1(clamp(cart*1.5)));glowP.setAttribute('r',f1(26+cart*40));
+ const E=pw(-54,11);
+ glowE.setAttribute('cx',f1(E[0]));glowE.setAttribute('cy',f1(E[1]));
+ glowE.setAttribute('opacity',f1(clamp(ent*1.1)));glowE.setAttribute('r',f1(18+ent*26));
+ // labels
+ LG.setAttribute('opacity',state.labels?1:0);
+ const sm=svg.clientWidth>0&&svg.clientWidth<520;
+ LG.setAttribute('font-size',sm?23:16);
+ L.ent.t.textContent=sm?'דורבן':'דורבן (אנתזופיט)';
+ L.quad.g.setAttribute('opacity',sm?0:1);
+ if(state.labels){
+  place(L.quad,196,-262,118,-236,'middle');
+  place(L.qt,sm?100:122,-108,80,-118,'start');
+  const pa=pw(0,24);
+  if(th<70)place(L.pat,pa[0]+26,pa[1]+6,pa[0]+2,pa[1],'start');else place(L.pat,pa[0]-24,pa[1]+30,pa[0]-4,pa[1]+6,'end');
+  if(th<(sm?72:40))place(L.ent,E[0]+26,E[1]-22,E[0]+6,E[1]-6,'start');else place(L.ent,E[0]+22,E[1]+38,E[0]+4,E[1]+8,'start');
+  const pm=[(IP[0]+T[0])/2,(IP[1]+T[1])/2];
+  if(th<60)place(L.pt,pm[0]+26,pm[1]+44,pm[0]+3,pm[1]+12,'start');else place(L.pt,pm[0]-22,pm[1]+14,pm[0]-4,pm[1]+4,'end');
+  const mn=toW([-44,62]);
+  if(th<50&&!sm){place(L.men,mn[0]-70,mn[1]+44,mn[0]-4,mn[1]+4,'end');L.men.g.setAttribute('opacity',1)}else L.men.g.setAttribute('opacity',0);
+  const wr=polar(R0+CART,(WORN_F[0]+WORN_F[1])/2);
+  if(th<14){place(L.wear,104,wr[1]+14,wr[0]+4,wr[1]+2,'start');L.wear.g.setAttribute('opacity',1)}else L.wear.g.setAttribute('opacity',0);
+ }
+ // readouts
+ $('#deg').textContent=Math.round(th)+'°';
+ let near=ACTS[0];for(const a of ACTS){if(Math.abs(a[0]-th)<Math.abs(near[0]-th))near=a}
+ $('#act').innerHTML=Math.abs(near[0]-th)<=8?`כמו <b>${near[1]}</b>`:`בין <b>${near[1]}</b> לתנועה הבאה`;
+ if(Math.round(th)===0)$('#act').innerHTML='<b>עמידה, ברך ישרה</b>';
+ const all=clamp(.7*cart/.85+.3*ent);
+ const setBar=(id,vid,val,txt)=>{const b=$(id);b.style.width=(val*100).toFixed(1)+'%';b.style.background=val<.34?'var(--calm)':val<.6?'var(--mid)':'var(--pain)';$(vid).textContent=txt};
+ setBar('#bP','#vP',m.sN,state.mode==='load'?`≈ פי ${interp(FORCE,th).toFixed(1)} ממשקל הגוף`:(m.sN<.34?'נמוך':m.sN<.6?'בינוני':'גבוה'));
+ setBar('#bT','#vT',ent,ent<.34?'נמוכה':ent<.6?'בינונית':'גבוהה');
+ const ovs=th<6?0:m.ov;
+ setBar('#bW','#vW',ovs,ovs<.2?'אין':ovs<.6?'חלקי':'ישיר');
+ setBar('#bA','#vA',all,all<.34?'נמוך':all<.6?'בינוני':'גבוה');
+ let z;
+ if(th<20)z='<b>שקט יחסי.</b> הפיקה מעל החריץ וכמעט לא לוחצת על הסחוס.';
+ else if(th<60)z='<b>הפיקה נכנסת לחריץ.</b> המגע עובר על אזור השחיקה בעצם הירך. בעומס של מדרגות זה כבר מורגש.';
+ else if(th<95)z='<b>אזור העומס של היומיום.</b> המגע במרכז הפיקה, על הסחוס השחוק. כאן נוצר בדרך כלל הכאב "מאחורי הפיקה".';
+ else z='<b>כיפוף עמוק.</b> הגיד שמעל הפיקה נלחץ על עצם הירך ונמשך בחוזקה, ממש באזור הדורבן.';
+ if(state.mode==='free'&&th<45)z+=' בישיבה עם משקולת, זה דווקא הטווח שבו הלחץ הכי גבוה.';
+ if(state.mode==='free'&&th>=60)z+=' בישיבה בלי משקל הגוף העומס כאן נמוך יחסית.';
+ $('#zone').innerHTML=z;
+ drawMicro(m);drawSky(m);
+ if(C.isConnected)drawChart();
+ $('#ang').value=Math.round(th);
+}
+
+/* ---------- input ---------- */
+const svg=$('#knee');
+function setAngle(a){state.th=clamp(a,0,145);render()}
+function ptAngle(e){const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());const x=p.x-400,y=p.y-300;let a=deg(Math.atan2(-x,y));if(a<-20)a=a+360>200?0:a;return clamp(a,0,145)}
+let dragging=false;
+svg.addEventListener('pointerdown',e=>{stop();dragging=true;svg.classList.add('drag');svg.setPointerCapture(e.pointerId);setAngle(ptAngle(e))});
+svg.addEventListener('pointermove',e=>{if(dragging)setAngle(ptAngle(e))});
+const end=()=>{dragging=false;svg.classList.remove('drag')};
+svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+$('#ang').addEventListener('input',e=>{stop();setAngle(+e.target.value)});
+function stop(){if(anim){cancelAnimationFrame(anim);anim=null;$('#play').textContent='הפעל תנועת סקוואט'}}
+function tween(to){stop();if(reduce){setAngle(to);return}const from=state.th,t0=performance.now(),dur=500;const step=n=>{const k=clamp((n-t0)/dur);const e=k<.5?2*k*k:1-((-2*k+2)**2)/2;setAngle(lerp(from,to,e));if(k<1)anim=requestAnimationFrame(step);else anim=null};anim=requestAnimationFrame(step)}
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)tween(+b.dataset.a)});
+const setMode=md=>{state.mode=md;$('#mLoad').setAttribute('aria-pressed',md==='load');$('#mFree').setAttribute('aria-pressed',md==='free');render()};
+$('#mLoad').addEventListener('click',()=>setMode('load'));
+$('#mFree').addEventListener('click',()=>setMode('free'));
+$('#lbl').addEventListener('click',e=>{state.labels=!state.labels;e.currentTarget.setAttribute('aria-pressed',state.labels);render()});
+$('#play').addEventListener('click',()=>{if(anim){stop();return}$('#play').textContent='עצור';const t0=performance.now();const step=n=>{const k=((n-t0)/4200)%1;setAngle(120*(1-Math.cos(k*2*Math.PI))/2);anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowLeft')setAngle(state.th+5);if(e.key==='ArrowRight')setAngle(state.th-5)});
+const roK=new ResizeObserver(()=>render());roK.observe(svg);
+setAngle(55);
+}
+</script>
+</body>
+</html>

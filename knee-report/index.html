@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ברך ימין, הסבר הצילום</title>
+<meta name="claude:search" content="דף הסבר אישי לתשובת צילום רנטגן של הברכיים: מה זה שינויים ניווניים פטלופמורליים ואנתזופיט בקוטב העליון של הפיקה, ומה הכוונה בהיצרות קלה במדור הפנימי. כולל איור צד בסגנון רנטגן עם נקודות לחיצה, מפה אנטומית של שתי הברכיים מלפנים עם שכבות, מקורות הכאב, ציר זמן להחלמה, דירוג טיפולים לפי ההנחיות ותוכנית תרגילים עם טווחי זווית. בעברית.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1016);--ink:light-dark(#15181d,#e7eaef);--muted:light-dark(#59606c,#9aa3b1);
+--card:light-dark(#f3f5f8,#141a22);--line:light-dark(#dde2e8,#263040);
+--film:#0b131c;--filmink:#e6edf5;
+--pain:#ff4d1f;--painInk:light-dark(#d83a10,#ff7a52);--mid:#f2a03d;--calm:#3aa9cc;--cart:#9bdcf2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+html{scroll-padding-top:72px}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Assistant,Arial,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,4.8vw,50px);font-weight:700}
+h2{font-size:clamp(25px,3.2vw,34px);font-weight:700;margin-bottom:12px}
+h3{font-size:19px;font-weight:700;margin-bottom:6px}
+p{margin:0 0 10px}
+a{color:var(--painInk)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{background:var(--film);color:var(--filmink)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center}
+@media(max-width:900px){.hero .grid{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;background:#1b2a3b;color:#b9c7d8;border-radius:999px;padding:3px 12px;font-size:14px;margin-bottom:14px}
+.hero p.lead{color:#c3cfdc;font-size:18px;max-width:62ch;margin-top:14px}
+.hero p.lead b{color:#fff}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+@media(max-width:520px){.figs{grid-template-columns:minmax(0,1fr)}}
+.fig{border-top:3px solid #2a3c52;padding-top:10px}
+.fig b{display:block;font:700 clamp(28px,3.6vw,38px)/1.05 Rubik,Arial,sans-serif;color:#fff}
+.fig:first-child{border-color:var(--pain)}
+.fig span{font-size:14.5px;color:#a9b7c8;display:block;margin-top:4px}
+.film{background:#04070a;border:1px solid #1d2b3a;border-radius:18px;padding:10px;position:relative}
+.film svg{width:100%;height:auto;display:block}
+.seg{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+button{font:600 15px Assistant,Arial,sans-serif;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:6px 14px;cursor:pointer}
+.hero button,.dark button{border-color:#2b3d52;background:#162434;color:#e6edf5}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hero button[aria-pressed=true]{background:#e6edf5;color:#0b131c;border-color:#e6edf5}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #9bdcf2;outline-offset:2px}
+.hot{cursor:pointer}
+.info{background:#101b27;border:1px solid #1f2f42;border-radius:14px;padding:12px 14px;margin-top:10px;min-height:118px}
+.info h3{color:#fff;font-size:18px}
+.info p{color:#cfd9e4;margin:0;font-size:16px}
+.badge{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:1px 9px;margin-inline-start:6px;vertical-align:middle;background:var(--pain);color:#fff}
+.badge.ok{background:#2c4e66}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px;min-height:40px}
+nav.scroll a:hover{background:var(--card)}
+nav.scroll a.sim{background:var(--pain);color:#fff}
+.lead2{max-width:72ch;color:var(--muted);font-size:17px;margin-bottom:18px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:start;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--muted);font-weight:700}
+td.q{font-weight:700;width:24%}
+.sev{display:inline-block;border-radius:99px;padding:1px 10px;font-size:13.5px;font-weight:700;white-space:nowrap}
+.s1{background:light-dark(#e2f3f9,#12303c);color:light-dark(#11607a,#8fd6ee)}
+.s2{background:light-dark(#fff0e0,#3a2810);color:light-dark(#9a5a00,#f5b866)}
+.s3{background:light-dark(#ffe6de,#3d1a10);color:light-dark(#b8340e,#ff9b7a)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.anat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:900px){.anat{grid-template-columns:minmax(0,1fr)}}
+.diagram{background:var(--film);border-radius:18px;padding:10px;overflow-x:auto}
+.diagram svg{display:block;width:100%;min-width:600px;height:auto}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.ainfo{position:sticky;top:70px}
+.ainfo .box h3{font-size:21px}
+.ainfo .k{font-size:14px;color:var(--muted);direction:ltr;text-align:end;display:block;margin-bottom:6px}
+.pain{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:22px;align-items:start}
+@media(max-width:860px){.pain{grid-template-columns:minmax(0,1fr)}}
+.pain .diagram svg{min-width:0}
+.src{border-inline-start:5px solid var(--pain)}
+.src.y{border-color:var(--mid)}
+.src.c{border-color:var(--calm)}
+.src small{display:block;color:var(--muted);font-size:14.5px;margin-top:6px}
+.tl{margin-top:8px}
+.tl .row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.tl .row{grid-template-columns:minmax(0,1fr)}}
+.tl .track{position:relative;height:26px;background:light-dark(#eef1f5,#18202b);border-radius:8px}
+.tl .track i{position:absolute;top:0;bottom:0;border-radius:8px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:13.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden}
+.tl .scale{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px}
+@media(max-width:600px){.tl .scale{grid-template-columns:minmax(0,1fr)}.tl .scale>span:first-child{display:none}}
+.tl .ticks{position:relative;height:20px;font-size:13px;color:var(--muted)}
+.tl .ticks span{position:absolute;transform:translateX(50%);white-space:nowrap}
+.ev .row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+@media(max-width:600px){.ev .row{grid-template-columns:minmax(0,1fr);gap:4px}}
+.ev .b{display:flex;align-items:center;gap:10px}
+.ev .b i{display:block;height:14px;border-radius:7px;flex:none}
+.ev .b span{font-size:14.5px;color:var(--muted)}
+.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.ex .box{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:start}
+.ex svg{width:86px;height:auto}
+.ex .dose{font-weight:700;color:var(--painInk);font-size:15px;margin-top:4px}
+.ex p{font-size:15.5px;margin:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.steps .box h3{display:flex;gap:8px;align-items:baseline}
+.steps .when{font-size:14px;color:var(--muted);font-weight:600}
+.alert{background:light-dark(#fff1ec,#2a1410);border:1px solid light-dark(#ffc9b6,#5a2a1c);border-radius:16px;padding:16px 18px}
+.simcta{background:var(--film);color:var(--filmink);border-radius:20px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+@media(max-width:700px){.simcta{grid-template-columns:minmax(0,1fr)}}
+.simcta p{color:#b8c4d3;margin:6px 0 0}
+.simcta a{display:inline-flex;align-items:center;min-height:48px;background:var(--pain);color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:10px 20px;font-size:17px}
+ul{margin:6px 0 0;padding-inline-start:20px}li{margin-bottom:6px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+.scrollx{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-weight:700}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap grid">
+  <div>
+   <span class="tag">צילום רנטגן של הברכיים</span>
+   <h1>ברך ימין: שחיקה מאחורי הפיקה ודורבן קטן בגיד שמעליה</h1>
+   <p class="lead"><b>בקצרה:</b> אלה ממצאים שכיחים מאוד, לא מסוכנים, ובדרך כלל לא דורשים ניתוח. הסחוס השחוק לא חוזר להיות כמו חדש, אבל <b>הכאב משתפר אצל רוב האנשים תוך 6 עד 12 שבועות</b> של חיזוק שרירים והתאמת עומסים. הטיפול המרכזי הוא פיזיותרפיה ותרגול, לא תרופות.</p>
+   <div class="figs">
+    <div class="fig"><b>2</b><span>ממצאים בברך ימין: שחיקה במפרק שמאחורי הפיקה, ודורבן בקצה העליון שלה</span></div>
+    <div class="fig"><b dir="ltr">6–12</b><span>שבועות, טווח אופייני לשיפור משמעותי בכאב עם תרגול</span></div>
+    <div class="fig"><b>פי 3 עד 8</b><span>ממשקל הגוף עובר דרך המפרק שמאחורי הפיקה במדרגות ובסקוואט</span></div>
+   </div>
+  </div>
+  <div>
+   <div class="seg" role="group" aria-label="סוג תצוגה">
+    <button id="vX" aria-pressed="true">כמו בצילום</button>
+    <button id="vA" aria-pressed="false">אנטומיה</button>
+   </div>
+   <div class="film">
+    <svg id="lat" viewBox="-190 -215 400 460" role="img" aria-label="ברך ימין במבט צד עם סימון הממצאים"></svg>
+   </div>
+   <div class="info" id="hinfo" aria-live="polite"></div>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="ניווט בדף">
+ <a href="#find">הממצאים</a><a href="#anat">אנטומיה</a><a href="#pain">מה גורם לכאב</a><a href="#time">זמן החלמה</a><a href="#treat">מה עושים</a><a href="#ex">תרגילים</a><a href="#doc">מתי לפנות לרופא</a><a class="sim" href="flexion.html">סימולטור כיפוף</a>
+</nav>
+
+<section class="band" id="find">
+ <div class="wrap">
+  <h2>מה כתוב בתשובה, ומה זה אומר</h2>
+  <p class="lead2">התשובה כוללת שתי בדיקות: צילום של שתי הברכיים, וצילום נוסף בעמידה. הנה כל ממצא, בתרגום לשפה פשוטה. ההסבר מבוסס על נוסח התשובה בלבד, בלי התמונות עצמן.</p>
+  <div class="scrollx">
+  <table class="stack">
+   <thead><tr><th>בתשובה</th><th>בשפה פשוטה</th><th>איפה</th><th>עד כמה זה משמעותי</th></tr></thead>
+   <tbody>
+    <tr><td class="q">שינויים ניווניים במפרקים פטלופמורליים</td><td>שחיקה (אוסטאוארתריטיס) במפרק שבין הפיקה לחריץ שבעצם הירך. הסחוס שמצפה את המשטחים נעשה דק ומחוספס, ולרוב מופיעים זיזים גרמיים קטנים בשוליים. זה הסבר סביר לכאב סביב הפיקה ומאחוריה, במיוחד במדרגות, בקימה מכיסא ובכריעה.</td><td>שתי הברכיים</td><td><span class="sev s2">ממצא עיקרי</span><br>חומרה לא צוינה. הניסוח לא כולל מילים כמו "מתקדם" או "קשה"</td></tr>
+    <tr><td class="q">אנתזופיט בקוטב עליון של הפיקה מימין</td><td>"דורבן": זיז גרמי קטן בקצה העליון של הפיקה, בנקודה שבה גיד שריר הארבע-ראשי נאחז בה. הוא נוצר לאורך שנים ממשיכה חוזרת של הגיד בעצם. לרוב הוא לא כואב בפני עצמו, אבל הוא מעיד על עומס כרוני בגיד ויכול להופיע יחד עם רגישות מעל הפיקה.</td><td>ברך ימין</td><td><span class="sev s1">שכיח, לרוב שולי</span><br>לא דורש הסרה</td></tr>
+    <tr><td class="q">היצרות קלה במדור פנימי של ברך השמאלית בעמידה</td><td>בצד הפנימי של ברך שמאל, הרווח בין עצם הירך לעצם השוקה מעט צר מהרגיל כשעומדים. זה סימן מוקדם לשחיקה של הסחוס או המניסקוס בצד הזה.</td><td>ברך שמאל</td><td><span class="sev s1">קלה</span><br>כך כתוב בתשובה</td></tr>
+   </tbody>
+  </table>
+  </div>
+  <div class="cols" style="margin-top:18px">
+   <div class="box"><h3>מה התשובה לא מזכירה בברך ימין</h3><p>אין אזכור של היצרות בין הירך לשוקה בברך ימין, כלומר המדורים שנושאים את רוב משקל הגוף נראים שמורים. השחיקה מימין מתוארת רק באזור הפיקה. אין גם אזכור של שבר או של ממצא חריג אחר.</p></div>
+   <div class="box"><h3>צילום מול תחושה</h3><p>רנטגן מראה עצם, לא סחוס, גידים או דלקת. יש אנשים עם שחיקה ברורה בצילום בלי כאב, ויש אנשים עם צילום כמעט תקין וכאב משמעותי. לכן ההחלטה על טיפול נשענת קודם כל על הבדיקה אצל הרופא ועל הכאב והתפקוד שלך.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="anat" style="padding-top:0">
+ <div class="wrap">
+  <h2>אנטומיה: שתי הברכיים מלפנים</h2>
+  <p class="lead2">כמו שמישהו שעומד מולך רואה אותך: ברך ימין בצד שמאל של המסך. לחצו על כל חלק כדי לקרוא עליו, והדליקו או כבו שכבות. הממצאים מסומנים בכתום.</p>
+  <div class="chips" role="group" aria-label="שכבות">
+   <button data-l="cart" aria-pressed="true">סחוס ומניסקוסים</button>
+   <button data-l="lig" aria-pressed="true">רצועות</button>
+   <button data-l="ten" aria-pressed="true">גידים</button>
+   <button data-l="mus" aria-pressed="false">שרירים</button>
+   <button data-l="pat" aria-pressed="true">פיקה</button>
+   <button data-l="comp" aria-pressed="false">שלושת המדורים</button>
+  </div>
+  <div class="anat">
+   <div class="diagram"><svg id="front" viewBox="-335 -300 670 560" role="img" aria-label="שתי הברכיים במבט קדמי עם עצמות, סחוס, רצועות וגידים"></svg></div>
+   <div class="ainfo"><div class="box" id="ainfo" aria-live="polite"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pain" style="padding-top:0">
+ <div class="wrap">
+  <h2>מה גורם לכאב, ואיך זה נראה מבפנים</h2>
+  <p class="lead2">לסחוס אין עצבים, ולכן הוא לא "כואב". כשהסחוס דק, העומס עובר לרקמות שיש בהן עצבים: העצם שמתחתיו, הקרום שמצפה את המפרק והגידים. לכן הכאב תלוי בעיקר בכמה עומס מגיע למפרק, ובאיזו זווית.</p>
+  <div class="pain">
+   <div class="diagram"><svg id="painmap" viewBox="-150 -270 300 420" role="img" aria-label="מפת כאב של ברך ימין מלפנים"></svg></div>
+   <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))">
+    <div class="box src"><h3>העצם שמתחת לסחוס השחוק</h3><p>כשהסחוס דק, הלחץ מגיע ישר לשכבת העצם שמתחתיו, שעשירה בעצבים. זה הכאב העמוק "מאחורי הפיקה" במדרגות ובקימה.</p><small>מחמיר: מדרגות, בעיקר בירידה, קימה מכיסא נמוך, סקוואט</small></div>
+    <div class="box src y"><h3>דלקת בקרום המפרק</h3><p>חלקיקי סחוס מגרים את הקרום הסינוביאלי. הוא מתעבה ומייצר נוזל, ואז מופיעות נפיחות קלה, חמימות ונוקשות.</p><small>מחמיר: אחרי עומס חריג; נוקשות בבוקר או אחרי ישיבה</small></div>
+    <div class="box src"><h3>הגיד מעל הפיקה, באזור הדורבן</h3><p>בכל כיפוף עם משקל, גיד הארבע-ראשי מושך בנקודת החיבור לפיקה. בכיפוף עמוק הוא גם נלחץ על עצם הירך. רגישות בקצה העליון של הפיקה מתאימה למקור הזה.</p><small>מחמיר: סקוואט עמוק, כריעה, קפיצות, ירידות</small></div>
+    <div class="box src c"><h3>כרית השומן שמתחת לפיקה</h3><p>רקמה רגישה מאוד מתחת לפיקה, שנצבטת כשהברך ננעלת לגמרי או "נמתחת אחורה". היא לא מופיעה בצילום, אבל משתתפת לא פעם בכאב בחזית הברך.</p><small>מחמיר: עמידה ממושכת עם ברך נעולה לאחור</small></div>
+   </div>
+  </div>
+  <div class="simcta" style="margin-top:22px">
+   <div><h3>רוצים לראות את זה זז?</h3><p>בסימולטור הכיפוף אפשר לגרור את כף הרגל ולראות איך הפיקה מחליקה, איפה הלחץ על הסחוס השחוק, ואיך הגיד נמתח באזור הדורבן, כולל מבט מוגדל לתוך המפרק.</p></div>
+   <a href="flexion.html">פתחו את סימולטור הכיפוף</a>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="time" style="padding-top:0">
+ <div class="wrap">
+  <h2>זמן החלמה: הכאב משתפר, השחיקה נשארת</h2>
+  <p class="lead2">שחיקה היא מצב כרוני, ואין "החלמה" במובן של סחוס שחוזר להיות חדש. מה שכן משתנה, ולא מעט: שרירים חזקים יותר לוקחים חלק מהעומס, הדלקת נרגעת, והמפרק מתרגל לעומס הדרגתי. אלה זמנים אופייניים במחקרים, ואצל כל אחד הם קצת שונים.</p>
+  <div class="tl" id="tl"></div>
+  <p class="note" style="color:var(--muted);font-size:14.5px;margin-top:10px">התלקחויות יכולות לחזור מדי פעם אחרי עומס חריג, כמו טיול ארוך או יום של מדרגות. זה לא אומר שהמצב החמיר, ובדרך כלל זה חולף תוך כמה ימים.</p>
+ </div>
+</section>
+
+<section class="band" id="treat" style="padding-top:0">
+ <div class="wrap">
+  <h2>מה אפשר לעשות, לפי סדר</h2>
+  <div class="steps">
+   <div class="box"><h3>בבית, כבר מהיום</h3><ul>
+    <li>להמשיך לזוז, אבל להוריד זמנית את מה שמעורר כאב: כריעה, סקוואט עמוק, ישיבה נמוכה.</li>
+    <li>קרח 15 דקות אחרי פעילות שהכאיבה. חום עוזר לנוקשות בבוקר.</li>
+    <li>ג'ל נוגד דלקת מקומי, למשל דיקלופנק, לפי ההוראות. יעיל בברך ועם מעט תופעות לוואי.</li>
+    <li>אם יש עודף משקל: כל קילו שיורד חוסך כ-4 קילו עומס על הברך בכל צעד.</li>
+   </ul></div>
+   <div class="box"><h3>פיזיותרפיה ותרגול <span class="badge">הכי חשוב</span></h3><ul>
+    <li>חיזוק הארבע-ראשי, הירך והעכוז, 2 עד 3 פעמים בשבוע.</li>
+    <li>עבודה בטווחים שמעמיסים פחות על הפיקה (ראו בתרגילים למטה).</li>
+    <li>טייפינג לפיקה או מגן פיקה רך יכולים להקל בתקופה כואבת.</li>
+    <li>פעילות אירובית מתונה: אופניים עם מושב גבוה, שחייה, הליכה במישור.</li>
+   </ul></div>
+   <div class="box"><h3>אצל הרופא, אם צריך עוד</h3><ul>
+    <li>נוגדי דלקת בכדורים לתקופה קצרה, לפי התאמה (קיבה, כליות, לחץ דם).</li>
+    <li>הזרקת סטרואידים לברך בהתלקחות: הקלה לכמה שבועות.</li>
+    <li>MRI: אם אין שיפור אחרי כ-3 חודשים של טיפול, או אם יש נעילה או נפיחות חוזרת.</li>
+   </ul></div>
+   <div class="box"><h3>ניתוח: כמעט אף פעם לא בשלב הזה</h3><ul>
+    <li>ארתרוסקופיה "לניקוי" לא מומלצת בשחיקה, כי היא לא עוזרת יותר מתרגול.</li>
+    <li>הסרת הדורבן כמעט אף פעם לא נדרשת.</li>
+    <li>החלפת מפרק הפיקה שמורה לשחיקה מתקדמת שלא הגיבה לשום טיפול, וזה לא המצב שמתואר כאן.</li>
+   </ul></div>
+  </div>
+  <h3 style="margin-top:26px">מה עובד, לפי ההנחיות הקליניות לשחיקת ברך</h3>
+  <div class="ev" id="ev"></div>
+  <p style="color:var(--muted);font-size:14.5px;margin-top:8px">על בסיס ההנחיות של <span dir="ltr">ACR 2019</span> ו-<span dir="ltr">OARSI 2019</span> לשחיקת ברך, ומחקרים על כאב במפרק הפיקה. תרופות והזרקות רק בהתאמה עם רופא.</p>
+ </div>
+</section>
+
+<section class="band" id="ex" style="padding-top:0">
+ <div class="wrap">
+  <h2>תרגילים שמתאימים לברך כזו</h2>
+  <p class="lead2">העיקרון: לחזק בלי להעמיס על המפרק שמאחורי הפיקה. בתרגילים עם משקל הגוף נשארים בטווח של 0° עד 45°. כאב של עד <span dir="ltr">3–4</span> מתוך 10 בזמן התרגיל מקובל, בתנאי שהוא חוזר לרמה הרגילה עד למחרת בבוקר. אם לא, מורידים עומס. מומלץ לבנות את התוכנית עם פיזיותרפיסט.</p>
+  <div class="ex" id="exl"></div>
+ </div>
+</section>
+
+<section class="band" id="doc" style="padding-top:0">
+ <div class="wrap">
+  <div class="cols">
+   <div class="alert"><h3>לפנות לרופא בהקדם אם יש</h3><ul>
+    <li>נפיחות פתאומית וגדולה, חום מקומי או אודם, או חום גוף.</li>
+    <li>ברך ש"ננעלת" או "בורחת" ולא מחזיקה.</li>
+    <li>כאב חזק בלילה או במנוחה שלא משתפר.</li>
+    <li>חוסר יכולת לדרוך על הרגל.</li>
+   </ul></div>
+   <div class="box"><h3>שאלות לרופא המפנה או לאורתופד</h3><ul>
+    <li>האם הכאב שלי מתאים לממצאים, מהפיקה או מהגיד?</li>
+    <li>אפשר הפניה לפיזיותרפיה? כמה טיפולים?</li>
+    <li>האם ג'ל או כדורים נוגדי דלקת מתאימים לי?</li>
+    <li>מתי כדאי לשקול MRI?</li>
+    <li>מה לגבי ברך שמאל והצד הפנימי שלה?</li>
+   </ul></div>
+   <div class="box"><h3>ברך שמאל, בקצרה</h3><p>היצרות קלה בצד הפנימי היא שלב מוקדם של שחיקה, ושכיחה מאוד. אם יש כאב, הוא מורגש בדרך כלל בצד הפנימי של הברך אחרי הליכה ארוכה. אותה תוכנית חיזוק עוזרת גם לה, ובמיוחד חיזוק שרירי הירך והעכוז.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p>הדף מסביר את נוסח תשובת הצילום ומידע כללי מקובל. הוא לא תחליף לבדיקה רפואית. האיורים הם המחשה: הם לא נבנו מהתמונות שלך, ומיקום השחיקה בהם הוא לצורך הסבר.</p>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+const rad=d=>d*Math.PI/180, deg=r=>r*180/Math.PI;
+const lerp=(a,b,t)=>a+(b-a)*t, clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const f1=v=>(+v).toFixed(1), P=(x,y)=>f1(x)+' '+f1(y);
+const interp=(t,x)=>{if(x<=t[0][0])return t[0][1];for(let i=1;i<t.length;i++){if(x<=t[i][0]){const[a,b]=t[i-1],[c,d]=t[i];return lerp(b,d,(x-a)/(c-a))}}return t[t.length-1][1]};
+
+/* ================= hero: lateral view ================= */
+const R0=62,CART=5,D=90,TH=25;
+const Rf=phi=>phi<=160?R0:Math.max(52,R0-(phi-160)/65*10);
+const polar=(r,phi)=>[r*Math.cos(rad(phi)),r*Math.sin(rad(phi))];
+const arcPts=(rf,a0,a1,step=3)=>{const o=[],n=Math.max(2,Math.ceil(Math.abs(a1-a0)/step));for(let i=0;i<=n;i++){const a=lerp(a0,a1,i/n);o.push(polar(rf(a),a))}return o};
+const poly=pts=>'M'+pts.map(p=>P(p[0],p[1])).join('L');
+const band=(ri,ro,a0,a1)=>poly(arcPts(ri,a0,a1).concat(arcPts(ro,a1,a0)))+'Z';
+const femurD=(()=>{const arc=arcPts(Rf,225,-55,3);return 'M-26 -330L-26 -112C-28 -70 -40 -58 '+P(arc[0][0],arc[0][1])+'L'+arc.map(p=>P(p[0],p[1])).join('L')+'C38 -70 44 -90 44 -112L44 -330Z'})();
+const tibD='M56 74L-64 74C-71 78 -73 92 -67 102C-58 122 -40 150 -34 190L-30 278C-32 292 -36 300 -34 306L34 306C36 298 34 288 32 280L36 196C44 172 62 160 69 146C76 132 70 112 64 96C60 86 60 78 56 74Z';
+const patD='M-42 -15C-47 -10 -49 -4 -48 2C-48 8 -47 12 -45 14C-34 21 -14 24 4 23C22 21 38 14 48 4C46 -2 42 -6 36 -8C26 -14 10 -16 -6 -16C-20 -16 -32 -16 -42 -15Z';
+const phi=16+(TH-20)/40*42, ph=rad(phi), u=[-Math.sin(ph),Math.cos(ph)], v=[Math.cos(ph),Math.sin(ph)];
+const Pc=[D*v[0],D*v[1]], pw=(a,b)=>[Pc[0]+a*u[0]+b*v[0],Pc[1]+a*u[1]+b*v[1]];
+const rotP=([x,y],t)=>[x*Math.cos(t)-y*Math.sin(t),x*Math.sin(t)+y*Math.cos(t)];
+const IP=pw(44,2), T=rotP([66,140],rad(TH)), SP=pw(-46,4), Q=[72,-138], E=pw(-54,11);
+const patM=`matrix(${u[0].toFixed(4)} ${u[1].toFixed(4)} ${v[0].toFixed(4)} ${v[1].toFixed(4)} ${f1(Pc[0])} ${f1(Pc[1])})`;
+const phic=phi+deg(18.8/D);
+const HOTS=[
+ {id:'pf',n:'1',at:polar(R0+CART+3,phic+4),lab:[118,72],title:'שחיקה במפרק שמאחורי הפיקה',fd:true,txt:'המשטח האחורי של הפיקה והחריץ בעצם הירך מצופים בסחוס. בתשובה: "שינויים ניווניים במפרקים הפטלופמורליים". בצילום רואים את זה כמרווח צר יותר וכזיזים גרמיים קטנים בשוליים (מסומנים בחיצים קטנים). זה המקור הסביר לכאב מאחורי הפיקה במדרגות ובכיפוף.'},
+ {id:'ent',n:'2',at:E,lab:[110,-150],title:'הדורבן (אנתזופיט) בקוטב העליון',fd:true,txt:'זיז גרמי קטן שבולט מהקצה העליון של הפיקה לתוך גיד הארבע-ראשי. נוצר ממשיכה חוזרת של הגיד לאורך שנים. לרוב לא מסוכן ולא כואב בפני עצמו, אבל מעיד על עומס כרוני על הגיד.'},
+ {id:'tf',n:'3',at:polar(R0+5,90+TH),lab:[-170,140],title:'המרווח בין הירך לשוקה: לא דווח על היצרות',fd:false,txt:'בברך ימין התשובה לא מזכירה היצרות בין עצם הירך לעצם השוקה. כלומר החלק שנושא את רוב משקל הגוף בהליכה נראה שמור. ההיצרות הקלה שדווחה היא בצד הפנימי של ברך שמאל.'}
+];
+let latMode='x', curHot='pf';
+function drawLat(){
+ const x=latMode==='x';
+ const bone=x?'fill="#cfd9e2" fill-opacity=".42" stroke="#f2f7fb" stroke-width="3.2"':'fill="url(#lB)" stroke="#9c8a64" stroke-width="1.6"';
+ const trab=x?'<path d="'+femurD+'" fill="url(#lT)" opacity=".5"/>':'';
+ const tibT=`translate(0 0) rotate(${TH})`;
+ let s=`<defs>
+ <linearGradient id="lB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6eedc"/><stop offset="1" stop-color="#cdbd98"/></linearGradient>
+ <pattern id="lT" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M0 5h10M5 0v10" stroke="#e8f0f7" stroke-width=".6" opacity=".45"/></pattern>
+ <radialGradient id="lG"><stop offset="0" stop-color="#ff5a1f" stop-opacity=".85"/><stop offset="1" stop-color="#ff5a1f" stop-opacity="0"/></radialGradient>
+ <linearGradient id="lM" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a63a31"/><stop offset="1" stop-color="#d0574a"/></linearGradient>
+ </defs>`;
+ // soft tissue
+ s+=`<g opacity="${x?.16:.1}" fill="${x?'#9fb0bf':'#f4c9a9'}"><path d="M-118 -340L-112 -90C-118 -20 -100 60 -40 110L60 120C110 100 140 40 138 -10C136 -60 120 -110 108 -170L98 -340Z"/><path transform="${tibT}" d="M-90 40C-120 110 -118 190 -70 262C-52 290 -46 312 -52 332L54 286C50 230 60 150 74 70C60 20 -40 10 -90 40Z"/></g>`;
+ if(!x){
+  s+=`<path d="M-28 -330C-92 -300 -104 -170 -74 -70C-66 -48 -56 -50 -46 -70C-38 -160 -32 -250 -28 -330Z" fill="#8f3a33" opacity=".45"/>`;
+  s+=`<path d="M46 -330C124 -316 134 -226 114 -172C102 -150 88 -142 78 -134L60 -142C56 -184 52 -256 46 -330Z" fill="url(#lM)" opacity=".92"/>`;
+ }
+ // tibia + fibula
+ s+=`<g transform="${tibT}"><path d="M-60 118C-62 104 -54 92 -46 92C-34 92 -30 104 -34 118L-37 300L-49 300Z" ${bone}/><path d="${tibD}" ${bone}/>${x?'':'<path d="M-58 69L52 69Q57 69 56 74L-62 74Q-63 69 -58 69Z" fill="#9bdcf2" stroke="#5fb8d8"/>'}</g>`;
+ // femur
+ s+=`<path d="${femurD}" ${bone}/>${trab}`;
+ if(!x){s+=`<path d="${band(Rf,p=>Rf(p)+CART,-52,215)}" fill="#9bdcf2" stroke="#5fb8d8"/><path d="${band(()=>R0,()=>R0+CART-2.2,20,75)}" fill="#c9a25e"/>`}
+ // tendons
+ const tcol=x?'#8e9eac':'#efe2c2', top=x?.35:1;
+ s+=`<path d="M${P(SP[0],SP[1])}L${P(Q[0],Q[1])}" stroke="${tcol}" stroke-width="17" stroke-linecap="round" opacity="${top}"/>`;
+ s+=`<path d="M${P(IP[0],IP[1])}L${P(T[0],T[1])}" stroke="${tcol}" stroke-width="14" stroke-linecap="round" opacity="${top}"/>`;
+ // patella + osteophytes + enthesophyte
+ s+=`<g transform="${patM}"><path d="${patD}" ${bone}/>${x?'':'<path d="M-40 -15C-26 -16 -6 -16 10 -15C20 -14 26 -12 30 -9L30 -14C26 -18 14 -21 -4 -21C-22 -21 -34 -20 -41 -19Z" fill="#9bdcf2" stroke="#5fb8d8"/><path d="M-28 -15.6L8 -15.4L8 -18L4 -17.2L0 -18.6L-4 -17L-9 -18.5L-14 -17.1L-19 -18.6L-24 -17.3L-28 -18.8Z" fill="#c9a25e"/>'}
+  <path d="M-42 -15l-6 -5l1 7Z M34 -9l7 -5l-1 7Z" ${x?'fill="#e8f0f6" stroke="#f2f7fb" stroke-width="1.2"':'fill="#f1e6cc" stroke="#7f6d48" stroke-width="1.2"'}/>
+  <path d="M-45 6C-50 6 -56 8 -63 13C-58 15 -52 16 -46 14Z" ${x?'fill="#f4f8fb" stroke="#fff" stroke-width="1.5"':'fill="#f1e6cc" stroke="#7f6d48" stroke-width="1.4"'}/></g>`;
+ // trochlear osteophyte
+ const to=polar(R0+1,-50);s+=`<path d="M${P(to[0],to[1])}l9 -6l-2 9Z" ${x?'fill="#e8f0f6" stroke="#f2f7fb"':'fill="#f1e6cc" stroke="#7f6d48"'}/>`;
+ // findings glow
+ const h=HOTS.find(o=>o.id===curHot);
+ if(h.fd)s+=`<circle cx="${f1(h.at[0])}" cy="${f1(h.at[1])}" r="${h.id==='pf'?42:30}" fill="url(#lG)"/>`;
+ // labels
+ const lb=(x0,y0,t,anc,col)=>`<text x="${x0}" y="${y0}" text-anchor="${anc}" fill="${col||'#e6edf5'}" stroke="#04070a" stroke-width="4" paint-order="stroke">${t}</text>`;
+ s+=`<g font-family="Assistant,Arial,sans-serif" font-size="15" font-weight="600">`;
+ s+=lb(-80,-170,'עצם הירך','middle')+lb(-100,232,'עצם השוקה','middle')+lb(185,-30,'פיקה','start')+lb(150,190,'גיד הפיקה','start')+lb(186,-190,'גיד הארבע-ראשי','start');
+ s+=`<text x="196" y="232" text-anchor="start" font-size="12.5" fill="#7f8fa1">ברך ימין, מבט מהצד · המחשה</text></g>`;
+ // hotspots (buttons)
+ for(const o of HOTS){
+  const on=o.id===curHot, c=o.fd?'#ff5a1f':'#3aa9cc';
+  s+=`<g class="hot" tabindex="0" role="button" aria-label="${o.title}" data-h="${o.id}"><line x1="${f1(o.at[0])}" y1="${f1(o.at[1])}" x2="${o.lab[0]}" y2="${o.lab[1]}" stroke="${c}" stroke-width="2" opacity=".9"/><circle cx="${f1(o.at[0])}" cy="${f1(o.at[1])}" r="5" fill="${c}"/><circle cx="${o.lab[0]}" cy="${o.lab[1]}" r="${on?17:15}" fill="${on?c:'#04070a'}" stroke="${c}" stroke-width="3"/><text x="${o.lab[0]}" y="${o.lab[1]+6}" text-anchor="middle" font-family="Rubik,Arial,sans-serif" font-size="17" font-weight="700" fill="${on?'#fff':c}">${o.n}</text></g>`;
+ }
+ $('#lat').innerHTML=s;
+ $('#hinfo').innerHTML=`<h3>${h.n}. ${h.title}${h.fd?'<span class="badge">ממצא בצילום</span>':'<span class="badge ok">תקין</span>'}</h3><p>${h.txt}</p>`;
+}
+$('#lat').addEventListener('click',e=>{const g=e.target.closest('[data-h]');if(g){curHot=g.dataset.h;drawLat()}});
+$('#lat').addEventListener('keydown',e=>{const g=e.target.closest('[data-h]');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();curHot=g.dataset.h;drawLat();$(`[data-h="${curHot}"]`)?.focus()}});
+const setLat=m=>{latMode=m;$('#vX').setAttribute('aria-pressed',m==='x');$('#vA').setAttribute('aria-pressed',m==='a');drawLat()};
+$('#vX').addEventListener('click',()=>setLat('x'));$('#vA').addEventListener('click',()=>setLat('a'));
+drawLat();
+
+/* ================= front view (both knees) ================= */
+const INFO={
+ femur:['עצם הירך','Femur','העצם הארוכה בגוף. בקצה התחתון שלה שני "גלגלים" (קונדילים), פנימי וחיצוני, ובחזית ביניהם חריץ שבו מחליקה הפיקה.'],
+ troch:['החריץ של הפיקה','Trochlea','המסילה בחזית עצם הירך, מאחורי הפיקה. כאן ממוקמת השחיקה הפטלופמורלית שדווחה בשתי הברכיים. באיור היא מסומנת בכתום מבעד לפיקה.',1],
+ patella:['פיקה','Patella','עצם קטנה שיושבת בתוך הגיד של שריר הארבע-ראשי ומגדילה את המנוף שלו. הצד האחורי שלה מצופה בסחוס העבה ביותר בגוף, ובו נמצאת השחיקה.',1],
+ ent:['הדורבן (אנתזופיט)','Enthesophyte','זיז גרמי קטן בקצה העליון של הפיקה הימנית, בנקודת החיבור של גיד הארבע-ראשי. נוצר לאורך שנים ממשיכה חוזרת. לרוב לא דורש טיפול מיוחד, אבל מעיד על עומס על הגיד.',1],
+ tibia:['עצם השוקה','Tibia','העצם שנושאת את משקל הגוף בשוק. בחלקה העליון "מישור" עם שני חלקים, פנימי וחיצוני, שעליהם נשענים הקונדילים של הירך.'],
+ fibula:['שוקית','Fibula','עצם דקה בצד החיצוני של השוק. כמעט לא נושאת משקל, ומשמשת עוגן לרצועה הצידית החיצונית ולשרירים.'],
+ cartF:['סחוס מפרקי','Articular cartilage','שכבה חלקה וגמישה שמצפה את קצות העצמות ומאפשרת החלקה כמעט בלי חיכוך. אין בה עצבים וכלי דם, ולכן היא מתחדשת לאט מאוד.'],
+ menM:['מניסקוס פנימי','Medial meniscus','כרית סחוסית בצורת C שמפזרת עומס בין הירך לשוקה בצד הפנימי. בברך שמאל המרווח בצד הפנימי מעט צר בעמידה.'],
+ menL:['מניסקוס חיצוני','Lateral meniscus','כרית סחוסית בצד החיצוני, עגולה יותר וניידת יותר מהפנימית.'],
+ mcl:['רצועה צידית פנימית','MCL','רצועה רחבה בצד הפנימי שמונעת מהברך להיפתח פנימה. לא קשורה לממצאים.'],
+ lcl:['רצועה צידית חיצונית','LCL','רצועה דמוית חבל מעצם הירך לראש השוקית. מייצבת את הצד החיצוני.'],
+ acl:['רצועה צולבת קדמית','ACL','מונעת מהשוקה לזוז קדימה ומסתובבת. נמצאת עמוק בתוך המפרק, ולא נראית ברנטגן.'],
+ pcl:['רצועה צולבת אחורית','PCL','הרצועה החזקה בברך. מונעת מהשוקה לזוז אחורה.'],
+ qt:['גיד הארבע-ראשי','Quadriceps tendon','מחבר את ארבעת ראשי השריר לקצה העליון של הפיקה. בכל כיפוף עם משקל הוא נמתח ומושך בפיקה. בברך ימין, בנקודת החיבור שלו יש את הדורבן.',1],
+ pt:['גיד הפיקה','Patellar tendon','מחבר את הקצה התחתון של הפיקה לבליטה בחזית עצם השוקה. דרכו השריר מיישר את הברך.'],
+ vm:['השריר הפנימי של הארבע-ראשי','Vastus medialis','החלק הפנימי והתחתון של שריר הארבע-ראשי, בצורת טיפה. עוזר לייצב את הפיקה בתוך החריץ. נחלש מהר כשיש כאב בברך.'],
+ vl:['השריר החיצוני של הארבע-ראשי','Vastus lateralis','החלק הגדול של הארבע-ראשי, בצד החיצוני של הירך.'],
+ rf:['השריר הישר של הירך','Rectus femoris','הראש המרכזי של הארבע-ראשי. עובר גם מעל מפרק הירך.'],
+ cM:['המדור הפנימי','Medial compartment','המפרק בין הקונדיל הפנימי של הירך לשוקה. נושא כ-60% מהעומס בהליכה. בברך שמאל: היצרות קלה בעמידה.'],
+ cL:['המדור החיצוני','Lateral compartment','המפרק בין הקונדיל החיצוני לשוקה. תקין בשתי הברכיים לפי התשובה.'],
+ cP:['המדור הפטלופמורלי','Patellofemoral compartment','המפרק בין הפיקה לחריץ שבעצם הירך. כאן השחיקה שדווחה בשתי הברכיים.',1]
+};
+const LEFT_NOTE={menM:'בברך שמאל: התשובה מתארת היצרות קלה בצד הפנימי בעמידה, שלב מוקדם של שחיקה בסחוס או במניסקוס בצד הזה.',cM:'בברך שמאל: זה המדור שבו דווחה ההיצרות הקלה.'};
+// one knee, drawn for the RIGHT knee in local coords (lateral = -x). Left knee = mirrored.
+function knee(side){
+ const L=side==='L';
+ const narrow=L?3:0; // left: slight medial narrowing
+ const bone='fill="url(#fB)" stroke="#9c8a64" stroke-width="1.5"';
+ const k=(key,extra='')=>`data-k="${key}" data-s="${side}" class="hot" ${extra}`;
+ let s='';
+ s+=`<g class="ly-mus" style="display:none"><path ${k('vl')} d="M-34 -280C-74 -250 -82 -150 -64 -110C-54 -92 -38 -96 -28 -110L-20 -280Z" fill="url(#fM)"/><path ${k('rf')} d="M-20 -280C-28 -210 -22 -150 -14 -124L18 -124C24 -150 28 -210 22 -280Z" fill="url(#fM)" opacity=".92"/><path ${k('vm')} d="M24 -230C62 -196 78 -124 58 -94C48 -80 32 -84 22 -100C20 -140 20 -196 24 -230Z" fill="url(#fM)"/></g>`;
+ // fibula, tibia
+ s+=`<path ${k('fibula')} d="M-78 50C-80 40 -74 34 -66 34C-58 34 -54 42 -56 52L-58 230L-70 230Z" ${bone}/>`;
+ s+=`<path ${k('tibia')} d="M-66 10C-70 18 -68 32 -58 42C-46 56 -34 70 -30 90L-28 230L26 230L28 90C32 72 46 56 60 44C70 34 72 18 68 10L14 8L8 -6L2 6L-4 6L-8 -6L-14 8Z" ${bone}/>`;
+ s+=`<ellipse cx="4" cy="70" rx="15" ry="10" fill="#e5d7b5" stroke="#b9a77f" opacity=".9" pointer-events="none"/>`;
+ // femur
+ s+=`<path ${k('femur')} d="M-30 -290L-30 -120C-34 -90 -62 -70 -66 -40C-70 -20 -66 ${-6+0} -58 ${-4}C-44 2 -24 2 -14 -4C-10 -14 -6 -22 0 -22C6 -22 10 -14 14 ${-4+narrow}C26 ${3+narrow} 50 ${3+narrow} 62 ${-3+narrow}C72 -10 74 -30 68 -48C62 -72 34 -92 30 -120L30 -290Z" ${bone}/>`;
+ // cartilage + menisci
+ s+=`<g class="ly-cart"><path ${k('cartF')} d="M-62 -6C-48 1 -26 1 -15 -5L-14 0C-26 6 -48 6 -63 -1Z" fill="#9bdcf2" stroke="#5fb8d8"/><path ${k('cartF')} d="M15 ${-5+narrow}C26 ${2+narrow} 50 ${2+narrow} 63 ${-4+narrow}L64 ${1+narrow}C50 ${7+narrow} 26 ${7+narrow} 14 ${0+narrow}Z" fill="#9bdcf2" stroke="#5fb8d8"/>
+ <path ${k('menL')} d="M-68 9C-70 2 -66 -2 -60 -1C-48 4 -30 5 -16 2L-14 8Z" fill="#dfe9f0" stroke="#9fb3c2"/>
+ <path ${k('menM')} d="M14 8L16 ${2+narrow}C30 ${5+narrow} 50 ${4+narrow} 62 ${-1+narrow}C68 ${-2+narrow} 72 ${2+narrow*.5} 70 9Z" fill="${L?'#f2c98c':'#dfe9f0'}" stroke="${L?'#d08a2a':'#9fb3c2'}"/></g>`;
+ // cruciates
+ s+=`<g class="ly-lig"><path ${k('acl')} d="M-14 -16L-6 -20L10 4L2 7Z" fill="#e8d7b0" stroke="#a8916a"/><path ${k('pcl')} d="M14 -16L6 -20L-8 8L0 10Z" fill="#d9c49a" stroke="#a8916a" opacity=".9"/>
+ <path ${k('mcl')} d="M64 -54C74 -30 74 0 68 20L58 98L46 96L54 20C58 0 58 -30 54 -52Z" fill="#e8d7b0" stroke="#a8916a" opacity=".95"/>
+ <path ${k('lcl')} d="M-62 -48C-70 -20 -74 10 -74 40L-64 40C-64 10 -60 -20 -54 -48Z" fill="#e8d7b0" stroke="#a8916a"/></g>`;
+ // trochlea (behind the patella) - finding in both knees
+ s+=`<g ${k('troch')}><ellipse cx="2" cy="-50" rx="36" ry="24" fill="#c9a25e" opacity=".85"/><ellipse cx="2" cy="-50" rx="36" ry="24" fill="url(#fW)"/></g>`;
+ // tendons
+ s+=`<g class="ly-ten"><path ${k('qt')} d="M-18 -126L20 -126L26 -98L-22 -98Z" fill="#efe2c2" stroke="#c9b48a"/><path ${k('pt')} d="M-14 -26L20 -26L18 64L-8 64Z" fill="#efe2c2" stroke="#c9b48a"/></g>`;
+ // patella (semi-transparent so the trochlea shows)
+ s+=`<g class="ly-pat"><path ${k('patella')} d="M2 -104C30 -104 40 -84 38 -62C36 -40 18 -24 4 -20C-10 -24 -30 -40 -34 -62C-36 -84 -24 -104 2 -104Z" fill="#efe4c9" fill-opacity=".62" stroke="#ff5a1f" stroke-width="2.2"/>`;
+ if(!L)s+=`<path ${k('ent')} d="M-12 -102L-7 -114L-2 -103L4 -104L9 -115L15 -102Z" fill="#fff4dc" stroke="#ff5a1f" stroke-width="1.8"/>`;
+ s+=`</g>`;
+ // compartments overlay
+ s+=`<g class="ly-comp" style="display:none"><rect ${k('cL')} x="-66" y="-12" width="52" height="22" rx="8" fill="#3aa9cc" opacity=".55"/><rect ${k('cM')} x="14" y="${-12+narrow}" width="54" height="22" rx="8" fill="${L?'#f2a03d':'#3aa9cc'}" opacity=".6"/><ellipse ${k('cP')} cx="2" cy="-58" rx="44" ry="40" fill="#ff5a1f" opacity=".35"/></g>`;
+ if(L)s+=`<path d="M14 9L70 9" stroke="#f2a03d" stroke-width="4" stroke-linecap="round" pointer-events="none"/>`;
+ return s;
+}
+const KX=115;
+let F=`<defs><linearGradient id="fB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6eedc"/><stop offset="1" stop-color="#cdbd98"/></linearGradient>
+<linearGradient id="fM" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a63a31"/><stop offset="1" stop-color="#cf5649"/></linearGradient>
+<pattern id="fW" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#7a5326" stroke-width="1.2" opacity=".6"/></pattern></defs>`;
+F+=`<g transform="translate(${-KX} 0)">${knee('R')}</g><g transform="translate(${KX} 0) scale(-1 1)">${knee('L')}</g>`;
+const T2=(x,y,t,anc='middle',col='#e6edf5',sz=15,w=600)=>`<text x="${x}" y="${y}" text-anchor="${anc}" fill="${col}" font-size="${sz}" font-weight="${w}" stroke="#0b131c" stroke-width="4" paint-order="stroke">${t}</text>`;
+const ln=(x1,y1,x2,y2,c='#e6edf5')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.2" opacity=".6"/>`;
+F+=`<g font-family="Assistant,Arial,sans-serif" pointer-events="none">`;
+F+=T2(-KX,-270,'ברך ימין','middle','#fff',22,700)+T2(KX,-270,'ברך שמאל','middle','#fff',22,700);
+F+=T2(-KX-82,-236,'צד חיצוני','middle','#8fa0b3',13)+T2(-KX+82,-236,'צד פנימי','middle','#8fa0b3',13)+T2(KX-82,-236,'צד פנימי','middle','#8fa0b3',13)+T2(KX+82,-236,'צד חיצוני','middle','#8fa0b3',13);
+// right knee labels (left side of screen). In RTL, text-anchor "start" = right edge.
+const r=x=>-KX+x, LX=-204, RX=204;
+const lR=(px,py,y,t1,t2,col,c2)=>ln(px,py,LX+4,y-5,c2)+T2(LX,y,t1,'start',col||'#e6edf5',15,col?700:600)+(t2?T2(LX,y+17,t2,'start',col||'#e6edf5',15,col?700:600):'');
+const lL=(px,py,y,t1,t2,col,c2)=>ln(px,py,RX-4,y-5,c2)+T2(RX,y,t1,'end',col||'#e6edf5',15,col?700:600)+(t2?T2(RX,y+17,t2,'end',col||'#e6edf5',15,col?700:600):'');
+F+=lR(r(-20),-210,-205,'עצם הירך');
+F+=lR(r(-18),-134,-160,'גיד הארבע-ראשי');
+F+=lR(r(-10),-108,-118,'דורבן','(אנתזופיט)','#ffc59e','#ffb08e');
+F+=lR(r(-34),-62,-62,'פיקה');
+F+=lR(r(-64),4,-14,'מניסקוס');
+F+=lR(r(-70),20,22,'רצועה צידית','חיצונית');
+F+=lR(r(-66),120,120,'שוקית');
+F+=ln(r(6),40,r(6)+34,168)+T2(r(6)+34,186,'גיד הפיקה','middle');
+F+=ln(r(0),160,r(-40),200)+T2(r(-40),218,'עצם השוקה','middle');
+// left knee labels (right side of screen) - findings
+F+=lL(KX-4,-50,-55,'שחיקה מאחורי','הפיקה','#ffc59e','#ffb08e');
+F+=lL(KX-40,7,40,'היצרות קלה','בצד הפנימי','#f5b866','#f2a03d');
+F+=lL(KX+58,-110,-150,'בשתי הברכיים:','שחיקה מאחורי הפיקה','#9fb0c2');
+F+=T2(0,245,'מבט מלפנים · המחשה','middle','#7f8fa1',13,400);
+F+=`</g>`;
+$('#front').innerHTML=F;
+function showInfo(key,side){const d=INFO[key];if(!d)return;const note=side==='L'&&LEFT_NOTE[key]?LEFT_NOTE[key]:'';const fd=d[3]&&!(key==='ent'&&side==='L');
+ $('#ainfo').innerHTML=`<span class="k">${d[1]}</span><h3>${d[0]}${fd?'<span class="badge">קשור לממצא</span>':''}${side==='L'&&LEFT_NOTE[key]?'<span class="badge" style="background:#d98a1c">ברך שמאל</span>':''}</h3><p>${d[2]}</p>${note?`<p><b>${note}</b></p>`:''}<p style="color:var(--muted);font-size:14.5px;margin:8px 0 0">לחצו על חלק אחר באיור כדי לקרוא עליו.</p>`}
+showInfo('patella','R');
+$('#front').addEventListener('click',e=>{const g=e.target.closest('[data-k]');if(g)showInfo(g.dataset.k,g.dataset.s)});
+document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);document.querySelectorAll('#front .ly-'+b.dataset.l).forEach(g=>g.style.display=on?'':'none');if(b.dataset.l==='comp'&&on)showInfo('cP','R')}));
+
+/* ================= pain map ================= */
+let pm=`<defs><linearGradient id="fB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6eedc"/><stop offset="1" stop-color="#cdbd98"/></linearGradient>
+<radialGradient id="pg"><stop offset="0" stop-color="#ff4d1f" stop-opacity=".9"/><stop offset=".6" stop-color="#ff4d1f" stop-opacity=".35"/><stop offset="1" stop-color="#ff4d1f" stop-opacity="0"/></radialGradient>
+<radialGradient id="py"><stop offset="0" stop-color="#ffb341" stop-opacity=".95"/><stop offset="1" stop-color="#ffb341" stop-opacity="0"/></radialGradient>
+<radialGradient id="pc"><stop offset="0" stop-color="#3aa9cc" stop-opacity=".8"/><stop offset="1" stop-color="#3aa9cc" stop-opacity="0"/></radialGradient>
+<pattern id="fW" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#7a5326" stroke-width="1.2" opacity=".6"/></pattern></defs>`;
+pm+=`<path d="M-92 -270L-96 -60C-100 0 -84 60 -70 150L70 150C84 60 100 0 96 -60L92 -270Z" fill="#f4c9a9" opacity=".08"/>`;
+pm+=`<g opacity=".55">${knee('R').replace(/class="hot"/g,'').replace(/style="display:none"/g,'style="display:none"')}</g>`;
+pm+=`<ellipse cx="2" cy="-58" rx="64" ry="58" fill="url(#pg)"/><ellipse cx="2" cy="-112" rx="34" ry="22" fill="url(#py)"/><ellipse cx="4" cy="-8" rx="30" ry="16" fill="url(#pc)"/>`;
+pm+=`<g font-family="Assistant,Arial,sans-serif" font-size="14" font-weight="700" stroke="#0b131c" stroke-width="4" paint-order="stroke">
+<line x1="40" y1="-60" x2="70" y2="-60" stroke="#ff7a52" stroke-width="1.3"/><text x="146" y="-64" text-anchor="start" fill="#ff9b7a">סביב הפיקה</text><text x="146" y="-47" text-anchor="start" fill="#ff9b7a">ומאחוריה</text>
+<line x1="30" y1="-118" x2="70" y2="-140" stroke="#ffb341" stroke-width="1.3"/><text x="146" y="-150" text-anchor="start" fill="#ffc96b">מעל הפיקה</text><text x="146" y="-133" text-anchor="start" fill="#ffc96b">(גיד, דורבן)</text>
+<line x1="30" y1="-6" x2="70" y2="18" stroke="#6cc4e0" stroke-width="1.3"/><text x="146" y="16" text-anchor="start" fill="#8fd6ee">מתחת לפיקה</text><text x="146" y="33" text-anchor="start" fill="#8fd6ee">(כרית שומן)</text>
+<text x="-140" y="-192" text-anchor="end" fill="#c3cfdc" font-weight="700" font-size="15">ברך ימין מלפנים:</text><text x="-140" y="-174" text-anchor="end" fill="#c3cfdc" font-weight="700" font-size="15">איפה מרגישים</text></g>`;
+$('#painmap').setAttribute('viewBox','-150 -215 300 335');
+$('#painmap').innerHTML=pm;
+
+/* ================= recovery timeline ================= */
+const MAXW=26; // weeks shown
+const TL=[
+ ['התלקחות חדה נרגעת',0,3,'#3aa9cc','ימים עד 3 שבועות'],
+ ['שיפור ראשון מתרגול',2,6,'#5aa0d0','<span dir="ltr">2–6</span> שבועות'],
+ ['שיפור משמעותי בכאב ובתפקוד',6,12,'#ff4d1f','<span dir="ltr">6–12</span> שבועות'],
+ ['רגישות בגיד (אם יש) נרגעת',8,26,'#f2a03d','<span dir="ltr">3–6</span> חודשים'],
+ ['שמירה על התוצאה',12,26,'#6b7a8c','<span dir="ltr">2–3</span> אימונים בשבוע, לאורך זמן']
+];
+const pct=w=>(w/MAXW*100).toFixed(2);
+$('#tl').innerHTML=`<div class="scale"><span></span><div class="ticks">${[0,4,8,12,16,20,26].map(w=>`<span style="right:${pct(w)}%;transform:translateX(${w===0?0:w===26?100:50}%)">${w===0?'היום':w===26?'חצי שנה':w+' שב׳'}</span>`).join('')}</div></div>`+TL.map(([t,a,b,c,l])=>`<div class="row"><div><b>${t}</b></div><div class="track"><i style="right:${pct(a)}%;width:${pct(b-a)}%;background:${c}">${l}</i></div></div>`).join('');
+
+/* ================= evidence bars ================= */
+const LV=['לא מומלץ','עדויות חלשות','אפשרי, מקל אצל חלק','מומלץ','ממליצים בחום'];
+const LC=['#9aa3b1','#b8c2cc','#f2a03d','#3aa9cc','#ff4d1f'];
+const EV=[
+ ['תרגול וחיזוק, פיזיותרפיה',4,'הטיפול המרכזי'],
+ ['ירידה במשקל, אם יש עודף',4,''],
+ ['ג׳ל נוגד דלקת על הברך',4,''],
+ ['טאי צ׳י, הידרותרפיה, אופניים',3,''],
+ ['נוגדי דלקת בכדורים, לתקופה קצרה',3,'לפי התאמה רפואית'],
+ ['הזרקת סטרואידים',3,'הקלה לשבועות, בהתלקחות'],
+ ['טייפינג או מגן פיקה',2,''],
+ ['חומצה היאלורונית',1,''],
+ ['PRP',1,'תוצאות לא אחידות, לא בסל'],
+ ['ארתרוסקופיה "לניקוי" המפרק',0,'']
+];
+$('#ev').innerHTML=EV.map(([n,l,note])=>`<div class="row"><div><b>${n}</b></div><div class="b"><i style="width:${(l+1)*12}%;background:${LC[l]}"></i><span>${LV[l]}${note?' · '+note:''}</span></div></div>`).join('');
+
+/* ================= exercises ================= */
+function gauge(a,b){ // knee angle range on a 0-145 arc
+ const cx=43,cy=46,r=34;const pt=t=>{const an=rad(90+t);return [cx+r*Math.cos(an)*-1,cy+r*Math.sin(an)*-1]};
+ // draw arc from 0 (pointing down) sweeping counter-clockwise to 145
+ const arc=(t0,t1)=>{const n=Math.max(2,Math.ceil((t1-t0)/5));let d='';for(let i=0;i<=n;i++){const t=lerp(t0,t1,i/n),an=rad(90+t);const x=cx+r*Math.cos(an),y=cy+r*Math.sin(an);d+=(i?'L':'M')+f1(x)+' '+f1(y)}return d};
+ const end=t=>{const an=rad(90+t);return [cx+r*Math.cos(an),cy+r*Math.sin(an)]};
+ const [ex,ey]=end(b);
+ return `<svg viewBox="0 0 86 104" aria-hidden="true"><path d="${arc(0,145)}" fill="none" stroke="currentColor" stroke-opacity=".15" stroke-width="9" stroke-linecap="round"/><path d="${arc(a,Math.max(b,a+3))}" fill="none" stroke="#ff4d1f" stroke-width="9" stroke-linecap="round"/><line x1="${cx}" y1="${cy-34}" x2="${cx}" y2="${cy}" stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".55"/><line x1="${cx}" y1="${cy}" x2="${f1(ex)}" y2="${f1(ey)}" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="5" fill="currentColor"/><text x="43" y="101" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor" font-family="Assistant,Arial,sans-serif" direction="ltr">${a===b?a+'°':a+'°–'+b+'°'}</text></svg>`;
+}
+const EX=[
+ ['כיווץ ארבע-ראשי סטטי',0,0,'בישיבה או בשכיבה עם רגל ישרה ומגבת מגולגלת מתחת לברך. לוחצים את הברך כלפי מטה ומחזיקים.','10 שניות × 10, כל יום'],
+ ['הרמת רגל ישרה',0,0,'בשכיבה על הגב, רגל אחת כפופה. מכווצים את הירך של הרגל הישרה ומרימים אותה לגובה הברך השנייה.','3 סטים × <span dir="ltr">10–15</span>'],
+ ['ישיבה על קיר, רדודה',30,45,'גב צמוד לקיר, מחליקים מטה עד כיפוף קל ומחזיקים. תרגיל סטטי שגם מרגיע כאב בגיד.','5 × <span dir="ltr">30–45</span> שניות'],
+ ['קימה מכיסא גבוה',0,60,'מתחילים מכיסא גבוה או עם כרית. קמים ויושבים לאט, ברכיים בקו עם אצבעות הרגליים. מנמיכים את הכיסא בהדרגה.','3 סטים × <span dir="ltr">10–12</span>'],
+ ['עלייה על מדרגה נמוכה',0,45,'מדרגה של <span dir="ltr">10–15</span> ס״מ. עולים עם הרגל הימנית, יורדים לאט. הברך לא קורסת פנימה.','3 סטים × 10'],
+ ['הרחקת ירך בשכיבה על הצד',0,0,'בשכיבה על הצד, מרימים את הרגל העליונה ישרה ומעט לאחור. מחזק את השריר שמונע מהברך לקרוס פנימה.','3 סטים × 15'],
+ ['גשר',60,90,'בשכיבה על הגב עם ברכיים כפופות, מרימים את האגן ומכווצים את העכוז.','3 סטים × 12'],
+ ['אופניים נייחים',20,90,'מושב גבוה, כך שהברך כמעט מתיישרת בתחתית הסיבוב. התנגדות קלה.','<span dir="ltr">10–20</span> דקות'],
+ ['מתיחות',0,0,'מתיחת ארבע-ראשי, המסטרינג ושוק. מתיחה נעימה, לא כואבת.','30 שניות × 3 לכל שריר']
+];
+$('#exl').innerHTML=EX.map(([n,a,b,t,d])=>`<div class="box">${gauge(a,b)}<div><h3>${n}</h3><p>${t}</p><div class="dose">${d}</div></div></div>`).join('');
+}
+</script>
+</body>
+</html>
